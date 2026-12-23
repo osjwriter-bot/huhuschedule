@@ -16,7 +16,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 스크롤바 깔끔하게 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -25,17 +24,11 @@
       scrollbar-width: none;
     }
 
-    /* 달력 그리드: 모바일에서는 월~금 5일만 화면에 꽉 차게, 일/토는 좌우 스크롤 */
-    .calendar-scroll-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x proximity;
-    }
-
+    /* 달력 그리드: 모바일에서는 각 칸이 20vw -> 화면에 정확히 월~금 5일만 꽉 차게 보임 */
     .calendar-grid {
       display: grid;
-      grid-template-columns: repeat(7, 19.2vw);
-      min-width: calc(19.2vw * 7);
+      grid-template-columns: repeat(7, 20vw);
+      min-width: calc(20vw * 7);
     }
 
     @media (min-width: 640px) {
@@ -45,38 +38,54 @@
       }
     }
 
-    /* 요일 헤더 상단 고정 */
-    .sticky-header {
+    /* 가로 스크롤 영역 */
+    .calendar-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+
+    /* 요일 헤더 상단 고정 (세로 스크롤 시 고정 + 가로 스크롤 동기화) */
+    .sticky-dow-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      overflow-x: hidden;
+      background-color: #f1f5f9;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     /* 역할별 배지 스타일 */
     .badge-kid {
       background-color: #dcfce7;
       color: #14532d;
-      border-left: 3px solid #16a34a;
+      border-left: 4px solid #16a34a;
     }
     .badge-mom {
       background-color: #f3e8ff;
       color: #4c1d95;
-      border-left: 3px solid #9333ea;
+      border-left: 4px solid #9333ea;
     }
     .badge-dad {
       background-color: #dbeafe;
       color: #1e3a8a;
-      border-left: 3px solid #2563eb;
+      border-left: 4px solid #2563eb;
+    }
+    .badge-trip {
+      background-color: #cffafe;
+      color: #164e63;
+      border-left: 4px solid #0891b2;
     }
     .badge-holiday {
       background-color: #fee2e2;
       color: #991b1b;
-      border-left: 3px solid #dc2626;
+      border-left: 4px solid #dc2626;
     }
     .badge-family {
       background-color: #fef3c7;
       color: #78350f;
-      border-left: 3px solid #d97706;
+      border-left: 4px solid #d97706;
     }
 
     /* 필터 버튼 선택 색상 (시인성 강화) */
@@ -104,6 +113,12 @@
       border-color: #1d4ed8;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
     }
+    .filter-btn-active-trip {
+      background-color: #0891b2;
+      color: #ffffff;
+      border-color: #0e7490;
+      box-shadow: 0 2px 6px rgba(8, 145, 178, 0.3);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -114,91 +129,148 @@
       <!-- 1행: 타이틀 & 동기화 상태 & 월 이동 -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">후야네일정</h1>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">후야네일정</h1>
           <span id="syncStatus" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-100 text-amber-800">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
             연결 중...
           </span>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <button id="prevMonthBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base sm:text-lg border border-slate-300 active:scale-95">◀</button>
-          <button id="currentMonthLabel" class="min-w-[125px] sm:min-w-[150px] text-center px-3 py-1.5 rounded-lg bg-white text-slate-900 font-extrabold text-lg sm:text-xl border border-slate-200">
+          <button id="prevMonthBtn" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-lg sm:text-xl border border-slate-300 active:scale-95">◀</button>
+          <button id="currentMonthLabel" class="min-w-[135px] sm:min-w-[165px] text-center px-3 py-1.5 rounded-lg bg-white text-slate-900 font-extrabold text-xl sm:text-2xl border border-slate-200">
             2027년 2월
           </button>
-          <button id="nextMonthBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base sm:text-lg border border-slate-300 active:scale-95">▶</button>
-          <button id="todayBtn" class="ml-1 px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold text-sm sm:text-base active:scale-95">오늘</button>
+          <button id="nextMonthBtn" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-lg sm:text-xl border border-slate-300 active:scale-95">▶</button>
+          <button id="todayBtn" class="ml-1 px-3.5 py-1.5 rounded-lg bg-slate-800 text-white font-bold text-base sm:text-lg active:scale-95">오늘</button>
         </div>
       </div>
 
       <!-- 2행: 엄마 / 아빠 요약 바 (2줄 분리, 큰 글씨) -->
-      <div class="grid grid-cols-1 gap-1.5 bg-slate-50 p-2.5 sm:p-3 rounded-xl border border-slate-200 text-sm sm:text-base font-bold">
+      <div class="grid grid-cols-1 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-base sm:text-lg font-bold">
         <div id="momSummary" class="flex flex-wrap items-center gap-x-2 text-purple-900">
-          <span class="inline-block px-2 py-0.5 rounded bg-purple-200 text-purple-950 font-extrabold">엄마</span>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-purple-200 text-purple-950 font-extrabold">엄마 :</span>
           <span id="momSummaryText">불러오는 중...</span>
         </div>
         <div id="dadSummary" class="flex flex-wrap items-center gap-x-2 text-blue-900">
-          <span class="inline-block px-2 py-0.5 rounded bg-blue-200 text-blue-950 font-extrabold">아빠</span>
+          <span class="inline-block px-2.5 py-0.5 rounded bg-blue-200 text-blue-950 font-extrabold">아빠 :</span>
           <span id="dadSummaryText">불러오는 중...</span>
         </div>
       </div>
 
-      <!-- 3행: 역할 필터 버튼 (시인성 좋은 선택 컬러) -->
+      <!-- 3행: 역할 필터 버튼 (시인성 좋은 선택 컬러, 큰 글씨) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
-          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-extrabold text-sm sm:text-base whitespace-nowrap transition active:scale-95">전체</button>
-          <button data-filter="kid" class="filter-btn px-3.5 py-2 rounded-xl border-2 border-green-300 bg-green-50 text-green-900 font-extrabold text-sm sm:text-base whitespace-nowrap transition active:scale-95">아이</button>
-          <button data-filter="mom" class="filter-btn px-3.5 py-2 rounded-xl border-2 border-purple-300 bg-purple-50 text-purple-900 font-extrabold text-sm sm:text-base whitespace-nowrap transition active:scale-95">엄마</button>
-          <button data-filter="dad" class="filter-btn px-3.5 py-2 rounded-xl border-2 border-blue-300 bg-blue-50 text-blue-900 font-extrabold text-sm sm:text-base whitespace-nowrap transition active:scale-95">아빠</button>
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-extrabold text-base sm:text-lg whitespace-nowrap transition active:scale-95">전체</button>
+          <button data-filter="kid" class="filter-btn px-4 py-2 rounded-xl border-2 border-green-300 bg-green-50 text-green-900 font-extrabold text-base sm:text-lg whitespace-nowrap transition active:scale-95">아이</button>
+          <button data-filter="mom" class="filter-btn px-4 py-2 rounded-xl border-2 border-purple-300 bg-purple-50 text-purple-900 font-extrabold text-base sm:text-lg whitespace-nowrap transition active:scale-95">엄마</button>
+          <button data-filter="dad" class="filter-btn px-4 py-2 rounded-xl border-2 border-blue-300 bg-blue-50 text-blue-900 font-extrabold text-base sm:text-lg whitespace-nowrap transition active:scale-95">아빠</button>
+          <button data-filter="trip" class="filter-btn px-4 py-2 rounded-xl border-2 border-cyan-300 bg-cyan-50 text-cyan-900 font-extrabold text-base sm:text-lg whitespace-nowrap transition active:scale-95">여행</button>
         </div>
-        <span class="text-xs sm:text-sm font-semibold text-slate-500 sm:hidden">← 좌우로 밀면 일/토 표시 →</span>
+        <span class="text-sm font-bold text-slate-500 sm:hidden">← 좌우로 밀면 일/토 표시 →</span>
       </div>
     </div>
   </header>
 
   <!-- 메인 달력 영역 -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-1 sm:px-4 py-2 sm:py-4">
-    <div id="calendarScrollWrap" class="calendar-scroll-wrap bg-white rounded-xl border border-slate-300 shadow-sm">
-      <!-- 요일 헤더 (스크롤 시 상단 고정) -->
-      <div class="calendar-grid sticky-header bg-slate-100 border-b-2 border-slate-300 text-center font-extrabold text-base sm:text-lg">
-        <div class="py-2.5 text-red-600 border-r border-slate-200">일</div>
-        <div class="py-2.5 text-slate-900 border-r border-slate-200">월</div>
-        <div class="py-2.5 text-slate-900 border-r border-slate-200">화</div>
-        <div class="py-2.5 text-slate-900 border-r border-slate-200">수</div>
-        <div class="py-2.5 text-slate-900 border-r border-slate-200">목</div>
-        <div class="py-2.5 text-slate-900 border-r border-slate-200">금</div>
-        <div class="py-2.5 text-blue-600">토</div>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-0 sm:px-4 py-2 sm:py-4">
+    <!-- 상단 고정 요일 바 (세로 스크롤 고정 + 가로 스크롤 동기화) -->
+    <div id="dowHeaderWrap" class="sticky-dow-bar sm:rounded-t-xl sm:border-x sm:border-t border-slate-300">
+      <div class="calendar-grid text-center font-extrabold text-lg sm:text-xl">
+        <div class="py-3 text-red-600 border-r border-slate-200">일</div>
+        <div class="py-3 text-slate-900 border-r border-slate-200">월</div>
+        <div class="py-3 text-slate-900 border-r border-slate-200">화</div>
+        <div class="py-3 text-slate-900 border-r border-slate-200">수</div>
+        <div class="py-3 text-slate-900 border-r border-slate-200">목</div>
+        <div class="py-3 text-slate-900 border-r border-slate-200">금</div>
+        <div class="py-3 text-blue-600">토</div>
       </div>
+    </div>
 
-      <!-- 날짜 셀 그리드 -->
-      <div id="calendarGrid" class="calendar-grid divide-x divide-y divide-slate-200">
-        <!-- JS로 렌더링 -->
-      </div>
+    <!-- 날짜 셀 그리드 (가로 스크롤 가능) -->
+    <div id="calendarScrollWrap" class="calendar-scroll-wrap bg-white sm:rounded-b-xl border-b sm:border-x border-slate-300 shadow-sm">
+      <div id="calendarGrid" class="calendar-grid divide-x divide-y divide-slate-200"></div>
     </div>
   </main>
 
   <!-- 날짜 상세 / 일정 추가·수정 모달 -->
   <div id="dayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
-      <!-- 모달 헤더 -->
       <div class="flex items-center justify-between px-4 py-3.5 bg-slate-50 border-b border-slate-200">
-        <h2 id="modalDateTitle" class="text-xl font-extrabold text-slate-900">2027년 2월 1일 (월)</h2>
-        <button id="closeModalBtn" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-lg flex items-center justify-center">✕</button>
+        <h2 id="modalDateTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">2027년 2월 1일 (월)</h2>
+        <button id="closeModalBtn" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xl flex items-center justify-center">✕</button>
       </div>
 
-      <!-- 모달 본문 -->
       <div class="flex-1 overflow-y-auto p-4 space-y-4">
-        <!-- 기존 일정 목록 -->
         <div>
-          <h3 class="text-base font-extrabold text-slate-700 mb-2">등록된 일정</h3>
-          <div id="modalEventList" class="space-y-2">
-            <!-- JS 렌더링 -->
-          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-700 mb-2">등록된 일정</h3>
+          <div id="modalEventList" class="space-y-2"></div>
         </div>
 
-        <!-- 새 일정 추가 폼 -->
         <div class="pt-3 border-t border-slate-200">
-          <h3 class="text-base font-extrabold text-slate-700 mb-2">새 일정 추가</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-700 mb-2">새 일정 추가</h3>
           <div class="space-y-2.5">
-            <div class="grid grid-cols-4 gap-1.5" id="roleSelector">
-              <button type="button" data-role="kid" class="role-opt py-2 rounded-lg
+            <!-- 아이 / 엄마 / 아빠 / 가족 / 여행 -->
+            <div class="grid grid-cols-5 gap-1.5" id="roleSelector">
+              <button type="button" data-role="kid" class="role-opt py-2.5 rounded-lg border-2 font-extrabold text-sm sm:text-base bg-green-100 border-green-500 text-green-900">아이</button>
+              <button type="button" data-role="mom" class="role-opt py-2.5 rounded-lg border-2 font-extrabold text-sm sm:text-base bg-white border-slate-300 text-slate-700">엄마</button>
+              <button type="button" data-role="dad" class="role-opt py-2.5 rounded-lg border-2 font-extrabold text-sm sm:text-base bg-white border-slate-300 text-slate-700">아빠</button>
+              <button type="button" data-role="family" class="role-opt py-2.5 rounded-lg border-2 font-extrabold text-sm sm:text-base bg-white border-slate-300 text-slate-700">가족</button>
+              <button type="button" data-role="trip" class="role-opt py-2.5 rounded-lg border-2 font-extrabold text-sm sm:text-base bg-white border-slate-300 text-slate-700">여행</button>
+            </div>
+
+            <!-- 기간 선택 (시작일 ~ 종료일) -->
+            <div id="dateRangeBox" class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <div>
+                <label for="startDateInput" class="block text-sm font-extrabold text-slate-600 mb-1">시작일</label>
+                <input id="startDateInput" type="date" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm sm:text-base font-bold text-slate-900 bg-white" />
+              </div>
+              <div>
+                <label for="endDateInput" class="block text-sm font-extrabold text-slate-600 mb-1">종료일</label>
+                <input id="endDateInput" type="date" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm sm:text-base font-bold text-slate-900 bg-white" />
+              </div>
+            </div>
+
+            <input id="newEventTitle" type="text" placeholder="일정 내용을 입력하세요 (예: 그랜드 호텔, 속초 여행)" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none text-base sm:text-lg font-bold text-slate-900" />
+            <div class="flex gap-2">
+              <button id="addEventBtn" class="flex-1 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base sm:text-lg active:scale-[0.98]">저장하기</button>
+              <button id="newGoogleCalBtn" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base whitespace-nowrap active:scale-[0.98]">📅 구글 캘린더</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase 및 앱 로직 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBv5RzAvUkvsuQpYgL1A114_07bNqP7zmU",
+      authDomain: "huhuschedule.firebaseapp.com",
+      projectId: "huhuschedule",
+      storageBucket: "huhuschedule.firebasestorage.app",
+      messagingSenderId: "618301823287",
+      appId: "1:618301823287:web:66853e959e54342d2fe2b2",
+      measurementId: "G-Z1HTGHWEE4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const EVENTS_COL = collection(db, "events");
+
+    const INITIAL_EVENTS = [
+      // 2027년 2월 공휴일
+      { id: "init_2027-02-
