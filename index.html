@@ -17,13 +17,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* 모바일: 월~금 5일이 화면 100%를 쓰므로 7일(일~토)은 140% 폭으로 가로 스크롤 */
     .cal-track {
@@ -52,62 +47,41 @@
       top: 0;
       z-index: 30;
       background-color: #f1f5f9;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    /* 역할별 배지 스타일 */
+    /* 선명한 역할별 색깔 표시 */
     .badge-kid {
-      background-color: #dcfce7;
-      color: #166534;
-      border-left: 3px solid #22c55e;
+      background-color: #bbf7d0;
+      color: #14532d;
+      border-left: 4px solid #16a34a;
     }
     .badge-mom {
-      background-color: #f3e8ff;
-      color: #6b21a8;
-      border-left: 3px solid #a855f7;
+      background-color: #e9d5ff;
+      color: #4c1d95;
+      border-left: 4px solid #9333ea;
     }
     .badge-dad {
-      background-color: #dbeafe;
-      color: #1e40af;
-      border-left: 3px solid #3b82f6;
+      background-color: #bfdbfe;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
     }
     .badge-trip {
-      background-color: #cffafe;
-      color: #155e75;
-      border-left: 3px solid #06b6d4;
+      background-color: #a5f3fc;
+      color: #164e63;
+      border-left: 4px solid #0891b2;
     }
     .badge-holiday {
-      background-color: #fee2e2;
+      background-color: #fecaca;
       color: #991b1b;
-      border-left: 3px solid #ef4444;
+      border-left: 4px solid #dc2626;
     }
 
-    /* 필터 버튼 선택 색상 */
-    .filter-btn-active-all {
-      background-color: #334155;
-      color: #ffffff;
-      border-color: #1e293b;
-    }
-    .filter-btn-active-kid {
-      background-color: #16a34a;
-      color: #ffffff;
-      border-color: #15803d;
-    }
-    .filter-btn-active-mom {
-      background-color: #9333ea;
-      color: #ffffff;
-      border-color: #7e22ce;
-    }
-    .filter-btn-active-dad {
-      background-color: #2563eb;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .filter-btn-active-trip {
-      background-color: #0891b2;
-      color: #ffffff;
-      border-color: #0e7490;
-    }
+    .filter-btn-active-all { background-color: #1e293b; color: #ffffff; border-color: #0f172a; }
+    .filter-btn-active-kid { background-color: #16a34a; color: #ffffff; border-color: #15803d; }
+    .filter-btn-active-mom { background-color: #9333ea; color: #ffffff; border-color: #7e22ce; }
+    .filter-btn-active-dad { background-color: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+    .filter-btn-active-trip { background-color: #0891b2; color: #ffffff; border-color: #0e7490; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -115,174 +89,20 @@
   <!-- 상단 헤더 -->
   <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 shadow-sm">
     <div class="max-w-7xl mx-auto flex flex-col gap-2">
-      <!-- 1행: 타이틀 & 동기화 상태 & 월 이동 & + 버튼 -->
+      <!-- 1행: 타이틀, 동기화 상태, 월 이동, 오늘, + -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-800">후야네일정</h1>
-          <span id="syncStatus" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">후야네일정</h1>
+          <span id="syncStatus" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
             연결 중...
           </span>
         </div>
 
         <div class="flex items-center gap-1 sm:gap-1.5">
-          <button id="prevMonthBtn" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs sm:text-sm border border-slate-300 active:scale-95">◀</button>
-          <button id="currentMonthLabel" class="min-w-[96px] sm:min-w-[116px] text-center px-2 py-1 rounded-lg bg-white text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200">
-            2027년 2월
-          </button>
-          <button id="nextMonthBtn" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs sm:text-sm border border-slate-300 active:scale-95">▶</button>
-          <button id="todayBtn" class="px-2.5 py-1 rounded-lg bg-slate-700 text-white font-medium text-xs active:scale-95">오늘</button>
-          <button id="quickAddBtn" type="button" aria-label="일정 추가" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm active:scale-95">+</button>
+          <button id="prevMonthBtn" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-300 active:scale-95">◀</button>
+          <button id="currentMonthLabel" class="min-w-[96px] sm:min-w-[116px] text-center px-2 py-1 rounded-lg bg-white text-slate-900 font-bold text-xs sm:text-sm border border-slate-200">2027년 2월</button>
+          <button id="nextMonthBtn" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-300 active:scale-95">▶</button>
+          <button id="todayBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold text-xs active:scale-95">오늘</button>
+          <button id="quickAddBtn" type="button" aria-label="일정 추가" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm active:scale-95">+</button>
         </div>
-      </div>
-
-      <!-- 2행: 엄마 / 아빠 요약 바 + 휴가 설정 버튼 -->
-      <div class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] sm:text-xs font-medium overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-x-2.5 min-w-0">
-          <div id="momSummary" class="flex items-center gap-1 text-purple-900 whitespace-nowrap shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-semibold">엄마 :</span>
-            <span id="momSummaryText">재택 00회</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div id="dadSummary" class="flex items-center gap-1 text-blue-900 whitespace-nowrap shrink-0">
-            <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">아빠 :</span>
-            <span id="dadSummaryText">연차 휴가 00건</span>
-          </div>
-        </div>
-        <button id="leaveSettingBtn" type="button" class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-semibold whitespace-nowrap shrink-0 active:scale-95">
-          휴가 설정
-        </button>
-      </div>
-
-      <!-- 3행: 역할 필터 버튼 (아이 / 엄마 / 아빠 / 여행 4칸 + 전체) -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          <button data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition active:scale-95">전체</button>
-          <button data-filter="kid" class="filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition active:scale-95">아이</button>
-          <button data-filter="mom" class="filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition active:scale-95">엄마</button>
-          <button data-filter="dad" class="filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition active:scale-95">아빠</button>
-          <button data-filter="trip" class="filter-btn px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap transition active:scale-95">여행</button>
-        </div>
-        <span class="text-[11px] font-normal text-slate-500 sm:hidden">← 좌우로 밀면 일/토 표시 →</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- 메인 달력 영역 -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-0 sm:px-4 py-2 sm:py-3">
-    <!-- 상단 고정 요일 바 -->
-    <div id="dowScroll" class="sticky-dow border-b border-slate-300 sm:rounded-t-xl sm:border-x sm:border-t" style="overflow-x: hidden;">
-      <div class="cal-track text-center font-semibold text-xs sm:text-sm">
-        <div class="py-2 text-red-600 border-r border-slate-200">일</div>
-        <div class="py-2 text-slate-700 border-r border-slate-200">월</div>
-        <div class="py-2 text-slate-700 border-r border-slate-200">화</div>
-        <div class="py-2 text-slate-700 border-r border-slate-200">수</div>
-        <div class="py-2 text-slate-700 border-r border-slate-200">목</div>
-        <div class="py-2 text-slate-700 border-r border-slate-200">금</div>
-        <div class="py-2 text-blue-600">토</div>
-      </div>
-    </div>
-
-    <!-- 날짜 셀 그리드 (가로 스크롤 가능) -->
-    <div id="gridScroll" class="cal-hscroll bg-white sm:rounded-b-xl border-b sm:border-x border-slate-300 shadow-sm">
-      <div id="calendarGrid" class="cal-track divide-x divide-y divide-slate-200"></div>
-    </div>
-  </main>
-
-  <!-- 날짜 상세 / 일정 추가·수정 모달 -->
-  <div id="dayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
-      <div class="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
-        <h2 id="modalDateTitle" class="text-sm sm:text-base font-bold text-slate-800">2027년 2월 1일 (월)</h2>
-        <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-4 space-y-4">
-        <div>
-          <h3 class="text-xs font-semibold text-slate-600 mb-2">등록된 일정</h3>
-          <div id="modalEventList" class="space-y-1.5"></div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200">
-          <h3 class="text-xs font-semibold text-slate-600 mb-2">새 일정 추가</h3>
-          <div class="space-y-2.5">
-            <!-- 아이 / 엄마 / 아빠 / 여행 (4칸) -->
-            <div class="grid grid-cols-4 gap-1.5" id="roleSelector">
-              <button type="button" data-role="kid" class="role-opt py-2 rounded-lg border font-semibold text-xs sm:text-sm bg-green-100 border-green-500 text-green-900">아이</button>
-              <button type="button" data-role="mom" class="role-opt py-2 rounded-lg border font-semibold text-xs sm:text-sm bg-white border-slate-300 text-slate-700">엄마</button>
-              <button type="button" data-role="dad" class="role-opt py-2 rounded-lg border font-semibold text-xs sm:text-sm bg-white border-slate-300 text-slate-700">아빠</button>
-              <button type="button" data-role="trip" class="role-opt py-2 rounded-lg border font-semibold text-xs sm:text-sm bg-white border-slate-300 text-slate-700">여행</button>
-            </div>
-
-            <!-- 빠른 선택 버튼들 -->
-            <div>
-              <div class="text-[11px] font-medium text-slate-500 mb-1.5">빠른 선택</div>
-              <div id="presetButtons" class="grid grid-cols-3 gap-1.5"></div>
-            </div>
-
-            <!-- 기간 선택 (시작일 ~ 종료일) -->
-            <div id="dateRangeBox" class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <div>
-                <label for="startDateInput" class="block text-[11px] font-medium text-slate-600 mb-1">시작일</label>
-                <input id="startDateInput" type="date" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 bg-white" />
-              </div>
-              <div>
-                <label for="endDateInput" class="block text-[11px] font-medium text-slate-600 mb-1">종료일</label>
-                <input id="endDateInput" type="date" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 bg-white" />
-              </div>
-            </div>
-
-            <input id="newEventTitle" type="text" placeholder="버튼을 누르거나 직접 입력하세요" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-500 focus:outline-none text-xs sm:text-sm font-medium text-slate-800" />
-            <div class="flex gap-2">
-              <button id="addEventBtn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm active:scale-[0.98]">저장하기</button>
-              <button id="newGoogleCalBtn" class="px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs whitespace-nowrap active:scale-[0.98]">📅 구글 캘린더</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase 및 앱 로직 -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      deleteDoc,
-      onSnapshot,
-      writeBatch
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBv5RzAvUkvsuQpYgL1A114_07bNqP7zmU",
-      authDomain: "huhuschedule.firebaseapp.com",
-      projectId: "huhuschedule",
-      storageBucket: "huhuschedule.firebasestorage.app",
-      messagingSenderId: "618301823287",
-      appId: "1:618301823287:web:66853e959e54342d2fe2b2",
-      measurementId: "G-Z1HTGHWEE4"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const EVENTS_COL = collection(db, "events");
-
-    const PRESET_EVENTS = {
-      kid: ["아산3시30분", "언어 10시", "아산 4시30분", "병원", "예방접종", "등원"],
-      mom: ["재택", "재택3", "재택4", "소민교육", "연차", "반차"],
-      dad: ["수출야근(+2.5)", "수연차", "수휴가", "패밀리데이(-8)", "공유", "조퇴"],
-      trip: ["속초 ~", "그랜드 ~", "제주 여행", "캠핑", "가족 여행", "숙소"]
-    };
-
-    const INITIAL_EVENTS = [
-      { id: "init_2027-02-08_hol", date: "2027-02-08", role: "holiday", title: "설날" },
-      { id: "init_2027-02-09_hol", date: "2027-02-09", role: "holiday", title: "설날 대체/연휴" },
-
-      { id: "init_2027-02-10_mom", date: "2027-02-10", role: "mom", title: "재택3" },
-      { id: "init_2027-02-12_mom", date: "2027-02-12", role: "mom", title: "재택4" },
-      { id: "init_2027-02-25_mom", date: "2027-02-25", role: "mom", title: "소민교육" },
-      { id: "init_2027-02-26_mom", date: "2
