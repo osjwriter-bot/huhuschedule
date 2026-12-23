@@ -268,7 +268,7 @@
         </div>
 
         <div class="grid grid-cols-1 gap-1.5 text-sm sm:text-base font-semibold">
-          <div id="statMomRemoteBox" class="w-full px-3 py-1.5 rounded-lg bg-pink-50 text-pink-950 border border-pink-200 flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
+          <div id="statMomRemoteBox" class="w-full px-3 py-1.5 rounded-lg bg-pink-50 text-pink-950 border border-pink-300 flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
             <span>엄마 : 재택</span>
             <span id="statRemote" class="font-bold">0/0일</span>
             <span id="statWorkingDayInfo" class="text-xs sm:text-sm opacity-75">(WD 0)</span>
@@ -281,7 +281,7 @@
             </button>
           </div>
 
-          <div class="w-full px-3 py-1.5 rounded-lg bg-sky-50 text-sky-950 border border-sky-200 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 leading-snug">
+          <div class="w-full px-3 py-1.5 rounded-lg bg-sky-50 text-sky-950 border border-sky-300 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 leading-snug">
             <span class="text-sky-800">아빠 :</span>
             <span>휴가 <b id="statDadVacation">0</b></span>
             <span>공유 <b id="statDadShare">0</b></span>
@@ -397,34 +397,34 @@
 
           <div id="momQuickTypeWrap" class="hidden flex flex-wrap gap-1.5 p-2 rounded-xl bg-pink-50/60 border border-pink-200">
             <span class="w-full text-[11px] font-bold text-pink-900">엄마 빠른 선택</span>
-            <button type="button" data-mom-type="민출근" data-color="mom_pink" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#fbcfe8] text-[#831843] border border-[#ec4899]">출근</button>
-            <button type="button" data-mom-type="재택" data-color="mom_remote" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-transparent text-[#9d174d] border border-dashed border-[#ec4899]">재택(투명)</button>
-            <button type="button" data-mom-type="휴가" data-color="mom_vacation" data-hours="-3" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#fef08a] text-[#713f12] border border-[#eab308]">휴가(-3h)</button>
-            <button type="button" data-mom-type="패밀리데이" data-color="mom_pink_deep" data-hours="-8" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#f9a8d4] text-[#831843] border border-[#db2777]">패밀리데이</button>
+            <button type="button" data-mom-type="민출근" data-color="mom_commute_outline" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-transparent text-[#9d174d] border border-solid border-[#ec4899]">출근(투명)</button>
+            <button type="button" data-mom-type="재택" data-color="mom_remote_fill" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#fbcfe8] text-[#831843] border border-solid border-[#ec4899]">재택(핑크)</button>
+            <button type="button" data-mom-type="휴가" data-color="mom_vacation" data-hours="-3" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#fef08a] text-[#713f12] border border-solid border-[#ec4899]">휴가(-3h)</button>
+            <button type="button" data-mom-type="패밀리데이" data-color="mom_pink_deep" data-hours="-8" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-bold bg-[#f9a8d4] text-[#831843] border border-solid border-[#ec4899]">패밀리데이</button>
           </div>
 
           <div id="dadTypeWrap" class="hidden flex flex-wrap gap-1.5 p-2 rounded-xl bg-sky-50/70 border border-sky-200">
             <span class="w-full text-[11px] font-bold text-sky-900">아빠 일정 유형 선택</span>
-            <button type="button" data-dad-type="야근" data-default-title="수출야근(+2.5)" data-color="dad_blue" data-hours="2.5" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#bae6fd] text-[#0c4a6e] border border-[#0284c7]">야근</button>
-            <button type="button" data-dad-type="휴가" data-default-title="수휴가" data-color="dad_vacation" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#fed7aa] text-[#7c2d12] border border-[#f97316]">휴가</button>
-            <button type="button" data-dad-type="공유" data-default-title="공유" data-color="dad_share" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-transparent text-[#0369a1] border border-dashed border-[#0284c7]">공유(투명)</button>
-            <button type="button" data-dad-type="패밀리데이" data-default-title="패밀리데이(-8)" data-color="dad_blue_deep" data-hours="-8" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#93c5fd] text-[#1e3a8a] border border-[#2563eb]">패밀리데이</button>
-            <button type="button" data-dad-type="교육" data-default-title="교육" data-color="dad_blue_soft" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#dbeafe] text-[#1e40af] border border-[#60a5fa]">교육</button>
+            <button type="button" data-dad-type="야근" data-default-title="수출야근(+2.5)" data-color="dad_overtime_outline" data-hours="2.5" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-transparent text-[#0369a1] border border-solid border-[#0284c7]">수출야근(투명)</button>
+            <button type="button" data-dad-type="공유" data-default-title="공유" data-color="dad_share_fill" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#bae6fd] text-[#0c4a6e] border border-solid border-[#0284c7]">공유(파랑)</button>
+            <button type="button" data-dad-type="휴가" data-default-title="수휴가" data-color="dad_vacation" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#fed7aa] text-[#7c2d12] border border-solid border-[#0284c7]">휴가</button>
+            <button type="button" data-dad-type="패밀리데이" data-default-title="패밀리데이(-8)" data-color="dad_blue_deep" data-hours="-8" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#93c5fd] text-[#1e3a8a] border border-solid border-[#0284c7]">패밀리데이</button>
+            <button type="button" data-dad-type="교육" data-default-title="교육" data-color="dad_blue_soft" data-hours="0" class="dad-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#dbeafe] text-[#1e40af] border border-solid border-[#0284c7]">교육</button>
           </div>
 
-          <div id="tripRangeWrap" class="hidden space-y-2 p-2.5 rounded-xl bg-cyan-50/80 border border-cyan-200">
+          <div id="tripRangeWrap" class="hidden space-y-2 p-2.5 rounded-xl bg-orange-50/80 border border-orange-200">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <span class="text-xs font-bold text-cyan-900">여행 기간 선택</span>
+              <span class="text-xs font-bold text-orange-900">여행 기간 선택</span>
               <div id="tripQuickChips" class="flex flex-wrap items-center gap-1"></div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="inputStartDate" class="block text-[11px] font-bold text-cyan-900 mb-1">시작일</label>
-                <input id="inputStartDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-cyan-300 bg-white text-xs sm:text-sm font-bold text-slate-900" />
+                <label for="inputStartDate" class="block text-[11px] font-bold text-orange-900 mb-1">시작일</label>
+                <input id="inputStartDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-orange-300 bg-white text-xs sm:text-sm font-bold text-slate-900" />
               </div>
               <div>
-                <label for="inputEndDate" class="block text-[11px] font-bold text-cyan-900 mb-1">종료일</label>
-                <input id="inputEndDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-cyan-300 bg-white text-xs sm:text-sm font-bold text-slate-900" />
+                <label for="inputEndDate" class="block text-[11px] font-bold text-orange-900 mb-1">종료일</label>
+                <input id="inputEndDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-orange-300 bg-white text-xs sm:text-sm font-bold text-slate-900" />
               </div>
             </div>
           </div>
@@ -528,29 +528,33 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const COLOR_PRESETS = {
-      child_green:   { label: '아이(수업)', bg: '#dcfce7', text: '#14532d', border: '#22c55e', category: '아이' },
-      child_mint:    { label: '아이(치료)', bg: '#bbf7d0', text: '#166534', border: '#16a34a', category: '아이' },
-      child_medical: { label: '아이(진료)', bg: '#fee2e2', text: '#991b1b', border: '#ef4444', category: '아이' },
+      // 아이: 녹색 계열
+      child_green:          { label: '아이(수업)', bg: '#dcfce7', text: '#14532d', border: '#22c55e', category: '아이' },
+      child_mint:           { label: '아이(치료)', bg: '#bbf7d0', text: '#166534', border: '#16a34a', category: '아이' },
+      child_medical:        { label: '아이(진료)', bg: '#fee2e2', text: '#991b1b', border: '#ef4444', category: '아이' },
 
-      mom_pink:      { label: '엄마(출근)', bg: '#fbcfe8', text: '#831843', border: '#ec4899', category: '엄마' },
-      mom_pink_deep: { label: '엄마(패밀리데이)', bg: '#f9a8d4', text: '#831843', border: '#db2777', category: '엄마' },
-      mom_remote:    { label: '엄마(재택)', bg: 'transparent', text: '#9d174d', border: '#ec4899', category: '엄마', transparent: true },
-      mom_vacation:  { label: '엄마(휴가)', bg: '#fef08a', text: '#713f12', border: '#eab308', category: '엄마' },
+      // 엄마: 핑크 테두리(#ec4899) / 출근=투명 실선, 재택=핑크 채우기
+      mom_commute_outline:  { label: '엄마(출근·투명)', bg: 'transparent', text: '#9d174d', border: '#ec4899', category: '엄마', transparent: true },
+      mom_remote_fill:      { label: '엄마(재택·핑크)', bg: '#fbcfe8', text: '#831843', border: '#ec4899', category: '엄마' },
+      mom_vacation:         { label: '엄마(휴가)', bg: '#fef08a', text: '#713f12', border: '#ec4899', category: '엄마' },
+      mom_pink_deep:        { label: '엄마(패밀리데이)', bg: '#f9a8d4', text: '#831843', border: '#ec4899', category: '엄마' },
 
-      dad_blue:      { label: '아빠(출근)', bg: '#bae6fd', text: '#0c4a6e', border: '#0284c7', category: '아빠' },
-      dad_blue_deep: { label: '아빠(패밀리데이)', bg: '#93c5fd', text: '#1e3a8a', border: '#2563eb', category: '아빠' },
-      dad_blue_soft: { label: '아빠(교육)', bg: '#dbeafe', text: '#1e40af', border: '#60a5fa', category: '아빠' },
-      dad_share:     { label: '아빠(공유)', bg: 'transparent', text: '#0369a1', border: '#0284c7', category: '아빠', transparent: true },
-      dad_vacation:  { label: '아빠(휴가)', bg: '#fed7aa', text: '#7c2d12', border: '#f97316', category: '아빠' },
+      // 아빠: 파란색 테두리(#0284c7) / 수출야근=투명 실선, 공유=파랑 채우기
+      dad_overtime_outline: { label: '아빠(야근·투명)', bg: 'transparent', text: '#0369a1', border: '#0284c7', category: '아빠', transparent: true },
+      dad_share_fill:       { label: '아빠(공유·파랑)', bg: '#bae6fd', text: '#0c4a6e', border: '#0284c7', category: '아빠' },
+      dad_vacation:         { label: '아빠(휴가)', bg: '#fed7aa', text: '#7c2d12', border: '#0284c7', category: '아빠' },
+      dad_blue_deep:        { label: '아빠(패밀리데이)', bg: '#93c5fd', text: '#1e3a8a', border: '#0284c7', category: '아빠' },
+      dad_blue_soft:        { label: '아빠(교육)', bg: '#dbeafe', text: '#1e40af', border: '#0284c7', category: '아빠' },
 
-      trip_cyan:     { label: '여행(일정)', bg: '#cffafe', text: '#155e75', border: '#06b6d4', category: '여행' },
-      family_beige:  { label: '가족/행사', bg: '#fef3c7', text: '#78350f', border: '#f59e0b', category: '가족' }
+      // 여행: 주황색 계열
+      trip_orange:          { label: '여행(주황)', bg: '#ffedd5', text: '#9a3412', border: '#f97316', category: '여행' },
+      family_beige:         { label: '가족/행사', bg: '#fef3c7', text: '#78350f', border: '#f59e0b', category: '가족' }
     };
 
     const COLOR_PRESET_GROUPS = [
-      ['child_green', 'child_mint', 'child_medical', 'trip_cyan'],
-      ['mom_pink', 'mom_pink_deep', 'mom_remote', 'mom_vacation'],
-      ['dad_blue', 'dad_blue_deep', 'dad_blue_soft', 'dad_share', 'dad_vacation']
+      ['child_green', 'child_mint', 'child_medical', 'trip_orange'],
+      ['mom_commute_outline', 'mom_remote_fill', 'mom_vacation', 'mom_pink_deep'],
+      ['dad_overtime_outline', 'dad_share_fill', 'dad_vacation', 'dad_blue_deep', 'dad_blue_soft']
     ];
 
     const PUBLIC_HOLIDAYS = new Set([
@@ -578,60 +582,60 @@
     const DEFAULT_DAD_VACATION_TOTAL_DAYS = 15;
 
     const INITIAL_EVENTS = [
-      { id: 'v3_2026-12-01_trip_westin', date: '2026-12-01', endDate: '2026-12-01', category: '여행', title: '웨스틴', color: 'trip_cyan', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-02_mom', date: '2026-12-02', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-02_dad', date: '2026-12-02', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
-      { id: 'v3_2026-12-03_mom', date: '2026-12-03', category: '엄마', title: '재택1', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-03_dad', date: '2026-12-03', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-04_mom', date: '2026-12-04', category: '엄마', title: '재택2', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-04_dad', date: '2026-12-04', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
-      { id: 'v3_2026-12-05_mom', date: '2026-12-05', category: '엄마', title: '재택3', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-05_dad', date: '2026-12-05', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-01_trip_westin', date: '2026-12-01', endDate: '2026-12-01', category: '여행', title: '웨스틴', color: 'trip_orange', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-02_mom', date: '2026-12-02', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-02_dad', date: '2026-12-02', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-03_mom', date: '2026-12-03', category: '엄마', title: '재택1', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-03_dad', date: '2026-12-03', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-04_mom', date: '2026-12-04', category: '엄마', title: '재택2', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-04_dad', date: '2026-12-04', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-05_mom', date: '2026-12-05', category: '엄마', title: '재택3', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-05_dad', date: '2026-12-05', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-06_child', date: '2026-12-06', category: '아이', title: '정상9시', color: 'child_green', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-07_child', date: '2026-12-07', category: '아이', title: '피부과 10시', color: 'child_medical', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-07_mom', date: '2026-12-07', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-07_dad', date: '2026-12-07', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
-      { id: 'v3_2026-12-08_mom', date: '2026-12-08', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-08_dad', date: '2026-12-08', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-07_mom', date: '2026-12-07', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-07_dad', date: '2026-12-07', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-08_mom', date: '2026-12-08', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-08_dad', date: '2026-12-08', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-09_child', date: '2026-12-09', category: '아이', title: '재활 진료 3시30분', color: 'child_medical', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-09_mom', date: '2026-12-09', category: '엄마', title: '재택4', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-09_dad', date: '2026-12-09', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
-      { id: 'v3_2026-12-10_mom', date: '2026-12-10', category: '엄마', title: '재택5', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-10_dad', date: '2026-12-10', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-11_mom', date: '2026-12-11', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-11_dad', date: '2026-12-11', category: '아빠', subType: '야근', title: '수출근', color: 'dad_blue', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-14_mom', date: '2026-12-14', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-14_dad', date: '2026-12-14', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-15_mom', date: '2026-12-15', category: '엄마', title: '민출근', color: 'mom_pink', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-15_dad', date: '2026-12-15', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-09_mom', date: '2026-12-09', category: '엄마', title: '재택4', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-09_dad', date: '2026-12-09', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-10_mom', date: '2026-12-10', category: '엄마', title: '재택5', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-10_dad', date: '2026-12-10', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-11_mom', date: '2026-12-11', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-11_dad', date: '2026-12-11', category: '아빠', subType: '야근', title: '수출근', color: 'dad_overtime_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-14_mom', date: '2026-12-14', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-14_dad', date: '2026-12-14', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-15_mom', date: '2026-12-15', category: '엄마', title: '민출근', color: 'mom_commute_outline', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-15_dad', date: '2026-12-15', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
       { id: 'v3_2026-12-16_child', date: '2026-12-16', category: '아이', title: '치과2시반', color: 'child_medical', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-16_mom', date: '2026-12-16', category: '엄마', title: '재택6', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-16_dad', date: '2026-12-16', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-17_mom', date: '2026-12-17', category: '엄마', title: '재택7', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-17_dad', date: '2026-12-17', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-16_mom', date: '2026-12-16', category: '엄마', title: '재택6', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-16_dad', date: '2026-12-16', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-17_mom', date: '2026-12-17', category: '엄마', title: '재택7', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-17_dad', date: '2026-12-17', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
       { id: 'v3_2026-12-18_child', date: '2026-12-18', category: '아이', title: '아산 피검사', color: 'child_medical', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-18_mom', date: '2026-12-18', category: '엄마', title: '재택8', color: 'mom_remote', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-18_mom', date: '2026-12-18', category: '엄마', title: '재택8', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-18_dad', date: '2026-12-18', category: '아빠', subType: '패밀리데이', title: '패밀리데이(가족돌봄)', color: 'dad_blue_deep', hoursDelta: -8, memo: '' },
       { id: 'v3_2026-12-20_child', date: '2026-12-20', category: '아이', title: '정상9시', color: 'child_green', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-21_mom', date: '2026-12-21', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
-      { id: 'v3_2026-12-21_dad', date: '2026-12-21', category: '아빠', subType: '공유', title: '공유(+2)', color: 'dad_share', hoursDelta: 2, memo: '' },
+      { id: 'v3_2026-12-21_dad', date: '2026-12-21', category: '아빠', subType: '공유', title: '공유(+2)', color: 'dad_share_fill', hoursDelta: 2, memo: '' },
       { id: 'v3_2026-12-22_mom', date: '2026-12-22', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
-      { id: 'v3_2026-12-22_dad', date: '2026-12-22', category: '아빠', subType: '공유', title: '공유(-1)', color: 'dad_share', hoursDelta: -1, memo: '' },
-      { id: 'v3_2026-12-23_mom', date: '2026-12-23', category: '엄마', title: '재택9', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-23_dad', date: '2026-12-23', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_blue', hoursDelta: 2.5, memo: '' },
-      { id: 'v3_2026-12-24_mom', date: '2026-12-24', category: '엄마', title: '재택10', color: 'mom_remote', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-24_dad', date: '2026-12-24', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-27_trip_sokcho', date: '2026-12-27', endDate: '2026-12-28', category: '여행', title: '속초', color: 'trip_cyan', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-22_dad', date: '2026-12-22', category: '아빠', subType: '공유', title: '공유(-1)', color: 'dad_share_fill', hoursDelta: -1, memo: '' },
+      { id: 'v3_2026-12-23_mom', date: '2026-12-23', category: '엄마', title: '재택9', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-23_dad', date: '2026-12-23', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_overtime_outline', hoursDelta: 2.5, memo: '' },
+      { id: 'v3_2026-12-24_mom', date: '2026-12-24', category: '엄마', title: '재택10', color: 'mom_remote_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-24_dad', date: '2026-12-24', category: '아빠', subType: '공유', title: '공유', color: 'dad_share_fill', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-27_trip_sokcho', date: '2026-12-27', endDate: '2026-12-28', category: '여행', title: '속초', color: 'trip_orange', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-27_mom', date: '2026-12-27', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v3_2026-12-28_mom', date: '2026-12-28', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v3_2026-12-28_dad', date: '2026-12-28', category: '아빠', subType: '휴가', title: '돌봄휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-      { id: 'v3_2026-12-29_trip_chinjeong', date: '2026-12-29', endDate: '2026-12-31', category: '여행', title: '친정', color: 'trip_cyan', hoursDelta: 0, memo: '' },
+      { id: 'v3_2026-12-29_trip_chinjeong', date: '2026-12-29', endDate: '2026-12-31', category: '여행', title: '친정', color: 'trip_orange', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-29_mom', date: '2026-12-29', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v3_2026-12-29_dad', date: '2026-12-29', category: '아빠', subType: '휴가', title: '돌봄휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v3_2026-12-30_mom', date: '2026-12-30', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
-      { id: 'v3_2026-12-30_dad', date: '2026-12-30', category: '아빠', subType: '공유', title: '공유(-2)', color: 'dad_share', hoursDelta: -2, memo: '' },
+      { id: 'v3_2026-12-30_dad', date: '2026-12-30', category: '아빠', subType: '공유', title: '공유(-2)', color: 'dad_share_fill', hoursDelta: -2, memo: '' },
       { id: 'v3_2026-12-31_mom', date: '2026-12-31', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
-      { id: 'v3_2026-12-31_dad', date: '2026-12-31', category: '아빠', subType: '공유', title: '공유(-6)', color: 'dad_share', hoursDelta: -6, memo: '' },
+      { id: 'v3_2026-12-31_dad', date: '2026-12-31', category: '아빠', subType: '공유', title: '공유(-6)', color: 'dad_share_fill', hoursDelta: -6, memo: '' },
       { id: 'v2_2027-01-01_hol', date: '2027-01-01', category: '가족', title: '신정', color: 'family_beige', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-25_mom', date: '2027-02-25', category: '엄마', title: '소민교육', color: 'mom_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-26_mom', date: '2027-02-26', category: '엄마', title: '소민교육', color: 'mom_vacation', hoursDelta: 0, memo: '' }
@@ -767,7 +771,7 @@
         const endStr = formatDateKey(e.getFullYear(), e.getMonth(), e.getDate());
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-1.5 py-0.5 rounded bg-white hover:bg-cyan-100 text-cyan-900 border border-cyan-300 text-[11px] font-bold';
+        btn.className = 'px-1.5 py-0.5 rounded bg-white hover:bg-orange-100 text-orange-900 border border-orange-300 text-[11px] font-bold';
         btn.textContent = `${days}일`;
         btn.addEventListener('click', () => {
           document.getElementById('inputEndDate').value = endStr;
@@ -829,11 +833,10 @@
       badge.style.color = p.text;
 
       if (p.transparent) {
-        badge.style.border = `1px dashed ${p.border}`;
+        badge.style.border = `1.5px solid ${p.border}`;
         badge.style.boxShadow = 'none';
       } else {
-        badge.style.border = `1px solid ${p.border}`;
-        badge.style.borderLeft = `4px solid ${p.border}`;
+        badge.style.border = `1.5px solid ${p.border}`;
       }
 
       badge.textContent = ev.category === '여행' ? `✈ ${ev.title}` : ev.title;
@@ -1048,7 +1051,7 @@
           }`;
           btn.style.backgroundColor = p.bg;
           btn.style.color = p.text;
-          btn.style.border = p.transparent ? `1px dashed ${p.border}` : `1px solid ${p.border}`;
+          btn.style.border = `1.5px solid ${p.border}`;
           btn.textContent = p.label;
           btn.addEventListener('click', () => {
             document.getElementById('inputColor').value = key;
@@ -1074,7 +1077,13 @@
         }`;
       });
 
-      const defaultColor = cat === '엄마' ? 'mom_pink' : cat === '아빠' ? 'dad_blue' : cat === '여행' ? 'trip_cyan' : 'child_green';
+      const defaultColor = cat === '엄마'
+        ? 'mom_commute_outline'
+        : cat === '아빠'
+          ? 'dad_overtime_outline'
+          : cat === '여행'
+            ? 'trip_orange'
+            : 'child_green';
       document.getElementById('inputColor').value = defaultColor;
       if (cat === '여행' && selectedDateStr) {
         document.getElementById('inputStartDate').value = selectedDateStr;
@@ -1118,7 +1127,7 @@
           row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl';
           row.style.backgroundColor = p.bg;
           row.style.color = p.text;
-          row.style.border = p.transparent ? `1px dashed ${p.border}` : `1px solid ${p.border}`;
+          row.style.border = `1.5px solid ${p.border}`;
 
           const rangeLabel = ev.endDate && ev.endDate !== ev.date ? ` (${ev.date}~${ev.endDate})` : '';
           const label = document.createElement('div');
