@@ -241,4 +241,31 @@
             </button>
             <span id="currentMonthLabel" class="text-base sm:text-lg font-bold text-slate-900 px-1.5 min-w-[104px] text-center">2026년 12월</span>
             <button id="nextMonthBtn" type="button" aria-label="다음 달"
-              class="p-1.
+              class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="openInstallGuideBtn" type="button"
+            class="flex items-center gap-1 text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded-lg px-2.5 py-1.5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden sm:inline">앱 설치</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filterChipsContainer">
+          <button type="button" data-filter="all" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap shadow-sm">전체</button>
+          <button type="button" data-filter="아이" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">아이</button>
+          <button type="button" data-filter="엄마" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">엄마</button>
+          <button type="button" data-filter="아빠" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">아빠</button>
+          <button type="button" data-filter="여행" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">여행</button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-1.5 text-sm sm:text-base font-semibold">
+          <div id="statMomRemoteBox" class="
