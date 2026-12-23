@@ -33,7 +33,7 @@
     .cal-badge {
       font-size: 12px;
       line-height: 1.3;
-      padding: 3px 5px;
+      padding: 3px 6px;
       border-radius: 5px;
       white-space: nowrap;
       overflow: hidden;
@@ -43,43 +43,60 @@
       cursor: pointer;
     }
     .cal-badge:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
     @media (min-width: 640px) {
       .cal-badge {
         font-size: 14px;
-        padding: 4px 7px;
+        padding: 4px 8px;
       }
+    }
+
+    .cal-day-head,
+    .cal-label-head {
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      flex-shrink: 0;
     }
 
     .cal-day-cell {
       display: flex;
       flex-direction: column;
-      min-height: 138px;
       background-color: #ffffff;
+      min-height: 178px;
     }
+
     .cal-slot {
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 2px;
       padding: 2px;
       border-top: 1px dashed #e2e8f0;
-      min-height: 35px;
+      height: 38px;
+      overflow: hidden;
+      flex-shrink: 0;
       position: relative;
     }
     .cal-slot-child { background-color: rgba(217, 234, 211, 0.22); }
-    .cal-slot-mom { background-color: rgba(224, 231, 255, 0.22); }
-    .cal-slot-dad { background-color: rgba(186, 230, 253, 0.18); }
+    .cal-slot-mom   { background-color: rgba(224, 231, 255, 0.22); }
+    .cal-slot-dad   { background-color: rgba(186, 230, 253, 0.18); }
+    .cal-slot-trip  { background-color: rgba(207, 250, 254, 0.35); }
+
     @media (min-width: 640px) {
-      .cal-day-cell { min-height: 158px; }
-      .cal-slot { min-height: 40px; padding: 3px; }
+      .cal-day-head,
+      .cal-label-head { height: 28px; }
+      .cal-day-cell { min-height: 196px; }
+      .cal-slot { height: 42px; padding: 3px; }
     }
 
     .cal-header-grid,
     .cal-week-grid {
       display: grid;
-      grid-template-columns: 28px repeat(7, calc((100vw - 38px) / 5));
+      grid-template-columns: 36px repeat(7, calc((100vw - 46px) / 5));
       gap: 1px;
       background-color: #e2e8f0;
       width: max-content;
@@ -88,38 +105,61 @@
     @media (min-width: 640px) {
       .cal-header-grid,
       .cal-week-grid {
-        grid-template-columns: 32px repeat(7, minmax(0, 1fr));
+        grid-template-columns: 44px repeat(7, minmax(0, 1fr));
         width: 100%;
       }
     }
 
-    .cal-label-col {
+    /* 주 단위 병합 행(아이/엄마/아빠/여행 각 트랙) */
+    .cal-week-block {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      background-color: #e2e8f0;
+    }
+    .cal-week-dates-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+    .cal-week-track-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      height: 38px;
+    }
+    @media (min-width: 640px) {
+      .cal-week-track-row { height: 42px; }
+    }
+    .cal-track-cell {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      padding: 2px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .cal-track-cell .cal-badge {
+      width: 100%;
+    }
+
+    .cal-label-col {
       background-color: #f8fafc;
       position: sticky;
       left: 0;
       z-index: 15;
       border-right: 1px solid #cbd5e1;
-    }
-    .cal-label-slot {
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-top: 1px dashed #e2e8f0;
       font-size: 11px;
       font-weight: 700;
       color: #475569;
-      writing-mode: vertical-rl;
-      letter-spacing: 0.08em;
       user-select: none;
     }
     @media (min-width: 640px) {
-      .cal-label-slot { font-size: 13px; }
+      .cal-label-col { font-size: 12px; }
     }
 
-    /* 달력 내부 스크롤 컨테이너: 가로/세로 모두 지원하여 요일 헤더가 항상 top: 0에 틀고정됨 */
     .calendar-scroll-viewport {
       overflow: auto;
       -webkit-overflow-scrolling: touch;
@@ -217,12 +257,10 @@
 
           <div class="w-full px-3 py-1.5 rounded-lg bg-sky-50 text-sky-950 border border-sky-200 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 leading-snug">
             <span class="text-sky-800">아빠 :</span>
-            <span>야근 <b id="statDadOvertime">0</b></span>
-            <span class="text-sky-300">/</span>
             <span>휴가 <b id="statDadVacation">0</b></span>
             <span>공유 <b id="statDadShare">0</b></span>
-            <span>패밀리 <b id="statDadFamily">0</b></span>
-            <span>교육 <b id="statDadEdu">0</b></span>
+            <span class="text-sky-300">|</span>
+            <span>휴가잔여 <b id="statDadVacationRemaining" class="text-emerald-700">15</b>일</span>
             <button id="openDadVacationSettingsBtn" type="button" aria-label="아빠 휴가 설정" title="아빠 휴가 설정"
               class="ml-1 w-6 h-6 rounded bg-orange-100 hover:bg-orange-200 text-orange-900 border border-orange-300 inline-flex items-center justify-center text-base leading-none font-bold transition cursor-pointer shrink-0">
               +
@@ -322,9 +360,10 @@
 
           <div id="momQuickTypeWrap" class="hidden flex flex-wrap gap-1.5 p-2 rounded-xl bg-emerald-50/50 border border-emerald-100">
             <span class="w-full text-[11px] font-bold text-emerald-800">엄마 빠른 선택</span>
+            <button type="button" data-mom-type="민출근" data-color="mom_commute" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#e2e8f0] text-[#1e293b] border border-[#cbd5e1]">출근</button>
             <button type="button" data-mom-type="재택" data-color="mom_remote" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#dcfce7] text-[#166534] border border-[#86efac]">재택</button>
-            <button type="button" data-mom-type="민출근" data-color="mom_commute" data-hours="0" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#e2e8f0] text-[#1e293b] border border-[#cbd5e1]">민출근</button>
             <button type="button" data-mom-type="휴가" data-color="mom_vacation" data-hours="-3" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#fef08a] text-[#713f12] border border-[#facc15]">휴가(-3h)</button>
+            <button type="button" data-mom-type="패밀리데이" data-color="mom_family" data-hours="-8" class="mom-type-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-[#fecaca] text-[#7f1d1d] border border-[#fca5a5]">패밀리데이</button>
           </div>
 
           <div id="dadTypeWrap" class="hidden flex flex-wrap gap-1.5 p-2 rounded-xl bg-sky-50/70 border border-sky-100">
@@ -464,9 +503,10 @@
     const COLOR_PRESETS = {
       child_green:   { label: '아이(수업)', bg: '#d9ead3', text: '#274e13', border: '#b6d7a8', category: '아이' },
       child_medical: { label: '아이(진료)', bg: '#fee2e2', text: '#991b1b', border: '#fca5a5', category: '아이' },
-      mom_remote:    { label: '엄마(재택)', bg: '#dcfce7', text: '#166534', border: '#86efac', category: '엄마' },
       mom_commute:   { label: '엄마(출근)', bg: '#e2e8f0', text: '#1e293b', border: '#cbd5e1', category: '엄마' },
+      mom_remote:    { label: '엄마(재택)', bg: '#dcfce7', text: '#166534', border: '#86efac', category: '엄마' },
       mom_vacation:  { label: '엄마(휴가)', bg: '#fef08a', text: '#713f12', border: '#facc15', category: '엄마' },
+      mom_family:    { label: '엄마(패밀리데이)', bg: '#fecaca', text: '#7f1d1d', border: '#fca5a5', category: '엄마' },
       dad_commute:   { label: '아빠(출근)', bg: '#bae6fd', text: '#0c4a6e', border: '#7dd3fc', category: '아빠' },
       dad_share:     { label: '아빠(공유)', bg: '#dcfce7', text: '#14532d', border: '#86efac', category: '아빠' },
       dad_vacation:  { label: '아빠(휴가)', bg: '#fed7aa', text: '#7c2d12', border: '#fdba74', category: '아빠' },
@@ -478,7 +518,7 @@
 
     const COLOR_PRESET_GROUPS = [
       ['child_green', 'child_medical', 'trip_cyan'],
-      ['mom_remote', 'mom_commute', 'mom_vacation'],
+      ['mom_commute', 'mom_remote', 'mom_vacation', 'mom_family'],
       ['dad_commute', 'dad_share', 'dad_vacation', 'dad_family', 'dad_edu']
     ];
 
@@ -496,86 +536,64 @@
       5: { title: '아산 4시30분', color: 'child_green' }
     };
 
-    const CATEGORY_ORDER = { '여행': 0, '가족': 0, '아이': 1, '엄마': 2, '아빠': 3 };
+    const CATEGORY_ORDER = { '가족': 0, '아이': 1, '엄마': 2, '아빠': 3, '여행': 4 };
     const DAY_NAMES_KO = ['일', '월', '화', '수', '목', '금', '토'];
     const DEFAULT_VACATION_TOTAL_HOURS = 50;
     const DEFAULT_VACATION_HOURS_PER_DAY = 3;
     const DEFAULT_DAD_VACATION_TOTAL_DAYS = 15;
 
-    // 이미지(2027년 1월 ~ 2월) 기반 전체 시드 일정
     const INITIAL_EVENTS = [
       // === 2027년 1월 ===
       { id: 'v2_2027-01-01_hol', date: '2027-01-01', category: '가족', title: '신정', color: 'family_beige', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-04_mom', date: '2027-01-04', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-04_dad', date: '2027-01-04', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-05_mom', date: '2027-01-05', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-05_dad', date: '2027-01-05', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-06_mom', date: '2027-01-06', category: '엄마', title: '재택1', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-06_dad', date: '2027-01-06', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-07_mom', date: '2027-01-07', category: '엄마', title: '재택2', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-07_dad', date: '2027-01-07', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-08_mom', date: '2027-01-08', category: '엄마', title: '재택3', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-08_dad', date: '2027-01-08', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-11_mom', date: '2027-01-11', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v2_2027-01-11_dad', date: '2027-01-11', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-12_mom', date: '2027-01-12', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v2_2027-01-12_dad', date: '2027-01-12', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-13_mom', date: '2027-01-13', category: '엄마', title: '재택4', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-13_dad', date: '2027-01-13', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-14_child', date: '2027-01-14', category: '아이', title: '서울대 뇌파, 발달검사 4시', color: 'child_medical', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-14_mom', date: '2027-01-14', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-14_dad', date: '2027-01-14', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-15_mom', date: '2027-01-15', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-15_dad', date: '2027-01-15', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-16_child', date: '2027-01-16', category: '아이', title: '정상9시', color: 'child_green', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-18_mom', date: '2027-01-18', category: '엄마', title: '재택5', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-18_dad', date: '2027-01-18', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-19_mom', date: '2027-01-19', category: '엄마', title: '재택6', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-19_dad', date: '2027-01-19', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-20_child', date: '2027-01-20', category: '아이', title: '아산진료3시,3시45분', color: 'child_medical', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-20_mom', date: '2027-01-20', category: '엄마', title: '재택7', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-20_dad', date: '2027-01-20', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
-
       { id: 'v2_2027-01-21_mom', date: '2027-01-21', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-21_dad', date: '2027-01-21', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-22_mom', date: '2027-01-22', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-22_dad', date: '2027-01-22', category: '아빠', subType: '패밀리데이', title: '패밀리데이(-8)', color: 'dad_family', hoursDelta: -8, memo: '' },
 
-      // 가족여행: 그랜드 머큐어(학동) (24~26)
-      { id: 'v2_2027-01-24_trip', date: '2027-01-24', endDate: '2027-01-26', category: '여행', title: '그랜드 머큐어(학동)', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
-      { id: 'v2_2027-01-25_trip', date: '2027-01-25', endDate: '2027-01-26', category: '여행', title: '그랜드 머큐어(학동)', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
+      // 가족여행: 그랜드 머큐어(학동) (24~26) - 단일 병합 엔트리
+      { id: 'v2_2027-01-24_trip_grand', date: '2027-01-24', endDate: '2027-01-26', category: '여행', title: '그랜드 머큐어(학동)', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
       { id: 'v2_2027-01-25_mom', date: '2027-01-25', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v2_2027-01-25_dad', date: '2027-01-25', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-      { id: 'v2_2027-01-26_trip', date: '2027-01-26', endDate: '2027-01-26', category: '여행', title: '그랜드 머큐어(학동)', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
       { id: 'v2_2027-01-26_mom', date: '2027-01-26', category: '엄마', title: '휴가', color: 'mom_vacation', hoursDelta: -3, memo: '' },
       { id: 'v2_2027-01-26_dad', date: '2027-01-26', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
 
-      // 가족여행: 구의역 (27~28)
-      { id: 'v2_2027-01-27_trip', date: '2027-01-27', endDate: '2027-01-28', category: '여행', title: '구의역', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
+      // 가족여행: 구의역 (27~28) - 단일 병합 엔트리
+      { id: 'v2_2027-01-27_trip_gui', date: '2027-01-27', endDate: '2027-01-28', category: '여행', title: '구의역', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
       { id: 'v2_2027-01-27_mom', date: '2027-01-27', category: '엄마', title: '재택8', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-27_dad', date: '2027-01-27', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-      { id: 'v2_2027-01-28_trip', date: '2027-01-28', endDate: '2027-01-28', category: '여행', title: '구의역', color: 'trip_cyan', hoursDelta: 0, memo: '가족여행' },
       { id: 'v2_2027-01-28_mom', date: '2027-01-28', category: '엄마', title: '재택9', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-28_dad', date: '2027-01-28', category: '아빠', subType: '공유', title: '공유(-4)', color: 'dad_share', hoursDelta: -4, memo: '' },
-
       { id: 'v2_2027-01-29_mom', date: '2027-01-29', category: '엄마', title: '민출근', color: 'mom_commute', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-01-29_dad', date: '2027-01-29', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-01-30_child', date: '2027-01-30', category: '아이', title: '정상9시', color: 'child_green', hoursDelta: 0, memo: '' },
 
       // === 2027년 2월 ===
@@ -584,22 +602,18 @@
       { id: 'v2_2027-02-03_dad', date: '2027-02-03', category: '아빠', subType: '휴가', title: '수휴가', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-04_dad', date: '2027-02-04', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
       { id: 'v2_2027-02-05_dad', date: '2027-02-05', category: '아빠', subType: '공유', title: '공유', color: 'dad_share', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-02-08_hol', date: '2027-02-08', category: '가족', title: '설날', color: 'family_beige', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-09_hol', date: '2027-02-09', category: '가족', title: '설날 연휴', color: 'family_beige', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-02-10_mom', date: '2027-02-10', category: '엄마', title: '재택3', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-10_dad', date: '2027-02-10', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-11_dad', date: '2027-02-11', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-12_mom', date: '2027-02-12', category: '엄마', title: '재택4', color: 'mom_remote', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-12_dad', date: '2027-02-12', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
-
       { id: 'v2_2027-02-15_dad', date: '2027-02-15', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-16_dad', date: '2027-02-16', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-17_dad', date: '2027-02-17', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-18_dad', date: '2027-02-18', category: '아빠', subType: '휴가', title: '수연차', color: 'dad_vacation', hoursDelta: 0, memo: '' },
       { id: 'v2_2027-02-19_dad', date: '2027-02-19', category: '아빠', subType: '패밀리데이', title: '패밀리데이(-8)', color: 'dad_family', hoursDelta: -8, memo: '' },
-
       { id: 'v2_2027-02-22_dad', date: '2027-02-22', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
       { id: 'v2_2027-02-23_dad', date: '2027-02-23', category: '아빠', subType: '야근', title: '수출야근(+2.5)', color: 'dad_commute', hoursDelta: 2.5, memo: '' },
       { id: 'v2_2027-02-24_dad', date: '2027-02-24', category: '아빠', subType: '야근', title: '수출야근파이', color: 'dad_commute', hoursDelta: 0, memo: '' },
@@ -642,7 +656,7 @@
         calendarHScroll.scrollLeft = 0;
         return;
       }
-      const colWidth = (window.innerWidth - 38) / 5;
+      const colWidth = (window.innerWidth - 46) / 5;
       if (targetMode === 'sun') calendarHScroll.scrollLeft = 0;
       else if (targetMode === 'sat') calendarHScroll.scrollLeft = colWidth * 2;
       else calendarHScroll.scrollLeft = colWidth + 1;
@@ -673,10 +687,16 @@
     function pad2(n) { return String(n).padStart(2, '0'); }
     function formatDateKey(y, m, d) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
 
+    function parseDateKey(str) {
+      const [y, m, d] = (str || '').split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    }
+
     function enumerateDateRange(startStr, endStr) {
-      const start = new Date(`${startStr}T00:00:00`);
-      const end = new Date(`${endStr}T00:00:00`);
-      if (isNaN(start) || isNaN(end) || start > end) return [startStr];
+      const start = parseDateKey(startStr);
+      const end = parseDateKey(endStr);
+      if (!start || !end || start > end) return [startStr];
       const out = [];
       const cur = new Date(start);
       while (cur <= end) {
@@ -689,7 +709,7 @@
     function openEventDetail(ev) {
       detailEvent = ev;
       const p = COLOR_PRESETS[ev.color] || COLOR_PRESETS.family_beige;
-      const dt = new Date(`${ev.date}T00:00:00`);
+      const dt = parseDateKey(ev.date) || new Date();
       const dateText = `${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일 (${DAY_NAMES_KO[dt.getDay()]})`;
       const endText = ev.endDate && ev.endDate !== ev.date ? ` ~ ${ev.endDate}` : '';
 
@@ -730,7 +750,8 @@
       wrap.innerHTML = '';
       if (!startStr) return;
       [1, 2, 3, 4, 5].forEach((days) => {
-        const s = new Date(`${startStr}T00:00:00`);
+        const s = parseDateKey(startStr);
+        if (!s) return;
         const e = new Date(s);
         e.setDate(s.getDate() + days - 1);
         const endStr = formatDateKey(e.getFullYear(), e.getMonth(), e.getDate());
@@ -755,6 +776,10 @@
       });
     }
 
+    function isDadVacationEvent(e) {
+      return e.subType === '휴가' || (e.title || '').includes('휴가') || (e.title || '').includes('연차');
+    }
+
     function renderStats(monthEvents) {
       const workingDays = new Date(currentYear, currentMonth + 1, 0).getDate();
       const momRemoteCount = monthEvents.filter((e) => e.category === '엄마' && (e.title || '').includes('재택')).length;
@@ -773,13 +798,105 @@
       document.getElementById('statVacationHours').textContent = remHours;
       document.getElementById('statVacationDaysEquiv').textContent = equivDays;
 
+      const dadAll = allEvents.filter((e) => e.category === '아빠');
       const dadMonth = monthEvents.filter((e) => e.category === '아빠');
-      const countBy = (fn) => dadMonth.filter(fn).length;
-      document.getElementById('statDadOvertime').textContent = countBy((e) => e.subType === '야근' || (e.title || '').includes('야근'));
-      document.getElementById('statDadVacation').textContent = countBy((e) => e.subType === '휴가' || (e.title || '').includes('휴가') || (e.title || '').includes('연차'));
-      document.getElementById('statDadShare').textContent = countBy((e) => e.subType === '공유' || (e.title || '').includes('공유'));
-      document.getElementById('statDadFamily').textContent = countBy((e) => e.subType === '패밀리데이' || (e.title || '').includes('패밀리'));
-      document.getElementById('statDadEdu').textContent = countBy((e) => e.subType === '교육' || (e.title || '').includes('교육'));
+      const countBy = (list, fn) => list.filter(fn).length;
+
+      const dadVacMonth = countBy(dadMonth, isDadVacationEvent);
+      const dadShareMonth = countBy(dadMonth, (e) => e.subType === '공유' || (e.title || '').includes('공유'));
+      const dadVacUsedTotal = countBy(dadAll, isDadVacationEvent);
+      const dadVacRemaining = Math.max(0, dadVacationSettings.totalDays - dadVacUsedTotal);
+
+      document.getElementById('statDadVacation').textContent = dadVacMonth;
+      document.getElementById('statDadShare').textContent = dadShareMonth;
+      document.getElementById('statDadVacationRemaining').textContent = Number.isInteger(dadVacRemaining) ? dadVacRemaining : dadVacRemaining.toFixed(1);
+    }
+
+    function createBadgeEl(ev) {
+      const p = COLOR_PRESETS[ev.color] || COLOR_PRESETS.family_beige;
+      const badge = document.createElement('div');
+      badge.className = 'cal-badge';
+      badge.style.backgroundColor = p.bg;
+      badge.style.color = p.text;
+      badge.style.borderLeft = `3px solid ${p.border}`;
+      badge.textContent = ev.category === '여행' ? `✈ ${ev.title}` : ev.title;
+      badge.title = ev.title;
+      badge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openEventDetail(ev);
+      });
+      return badge;
+    }
+
+    function renderTrackRow(label, trackCat, weekDateKeys, eventsForTrack, bgClass) {
+      const row = document.createElement('div');
+      row.className = 'cal-week-track-row';
+
+      const labelCell = document.createElement('div');
+      labelCell.className = 'cal-label-col';
+      labelCell.textContent = label;
+      row.appendChild(labelCell);
+
+      const weekStart = weekDateKeys.find(Boolean);
+      const weekEnd = [...weekDateKeys].reverse().find(Boolean);
+      if (!weekStart || !weekEnd) return row;
+
+      // 병합 대상(endDate가 있거나 여행 카테고리인 경우) vs 단일 일자 배지 분리
+      const spanSegments = [];
+      const singleByCol = Array.from({ length: 7 }, () => []);
+
+      eventsForTrack.forEach((ev) => {
+        const isSpanCandidate = ev.category === '여행' || (ev.endDate && ev.endDate !== ev.date);
+        if (isSpanCandidate) {
+          const evStart = ev.date < weekStart ? weekStart : ev.date;
+          const evEnd = (ev.endDate || ev.date) > weekEnd ? weekEnd : (ev.endDate || ev.date);
+          const startIdx = weekDateKeys.indexOf(evStart);
+          const endIdx = weekDateKeys.indexOf(evEnd);
+          if (startIdx !== -1 && endIdx !== -1 && startIdx <= endIdx) {
+            spanSegments.push({ ev, startIdx, endIdx });
+            return;
+          }
+        }
+        const colIdx = weekDateKeys.indexOf(ev.date);
+        if (colIdx !== -1) singleByCol[colIdx].push(ev);
+      });
+
+      // 병합 배지가 있는 칸은 span으로 렌더하고, 나머지는 일반 1칸 셀로 채움
+      let col = 0;
+      while (col < 7) {
+        const dateStr = weekDateKeys[col];
+        const seg = spanSegments.find((s) => s.startIdx === col);
+
+        if (seg) {
+          const spanLen = seg.endIdx - seg.startIdx + 1;
+          const spanCell = document.createElement('div');
+          spanCell.className = `cal-track-cell ${bgClass}`;
+          spanCell.style.gridColumn = `span ${spanLen}`;
+          spanCell.appendChild(createBadgeEl(seg.ev));
+          row.appendChild(spanCell);
+          col += spanLen;
+        } else {
+          const cell = document.createElement('div');
+          cell.className = `cal-track-cell ${bgClass}`;
+          if (!dateStr) {
+            cell.classList.add('bg-slate-50/70');
+          } else {
+            cell.classList.add('cursor-pointer', 'hover:bg-slate-50');
+            cell.addEventListener('click', () => openDayModal(dateStr));
+            const list = singleByCol[col].sort((a, b) => (CATEGORY_ORDER[a.category] ?? 9) - (CATEGORY_ORDER[b.category] ?? 9));
+            if (list.length > 0) {
+              const first = list[0];
+              const badge = createBadgeEl(first);
+              if (list.length > 1) badge.textContent = `${badge.textContent} +${list.length - 1}`;
+              cell.appendChild(badge);
+            }
+          }
+          row.appendChild(cell);
+          col += 1;
+        }
+      }
+
+      return row;
     }
 
     function renderCalendar() {
@@ -799,85 +916,70 @@
       while (cells.length % 7 !== 0) cells.push(null);
 
       calendarGrid.innerHTML = '';
+
       for (let w = 0; w < cells.length; w += 7) {
-        const labelCol = document.createElement('div');
-        labelCol.className = 'cal-label-col';
-        labelCol.innerHTML = `
-          <div class="cal-label-slot">아이</div>
-          <div class="cal-label-slot">엄마</div>
-          <div class="cal-label-slot">아빠</div>
-        `;
-        calendarGrid.appendChild(labelCol);
+        const weekBlock = document.createElement('div');
+        weekBlock.className = 'cal-week-block';
+
+        const weekDateKeys = [];
+        const datesRow = document.createElement('div');
+        datesRow.className = 'cal-week-dates-row';
+
+        const cornerHead = document.createElement('div');
+        cornerHead.className = 'cal-label-col';
+        datesRow.appendChild(cornerHead);
 
         for (let i = 0; i < 7; i++) {
           const day = cells[w + i];
-          const cell = document.createElement('div');
-          cell.className = 'cal-day-cell p-1 cursor-pointer hover:bg-slate-50';
+          const dateStr = day ? formatDateKey(currentYear, currentMonth, day) : null;
+          weekDateKeys.push(dateStr);
 
-          if (!day) {
-            cell.classList.add('bg-slate-50/70', 'cursor-default');
-            calendarGrid.appendChild(cell);
-            continue;
+          const headCell = document.createElement('div');
+          headCell.className = 'cal-day-head bg-white px-1.5';
+          if (day) {
+            headCell.classList.add('cursor-pointer', 'hover:bg-slate-50');
+            headCell.addEventListener('click', () => openDayModal(dateStr));
+            const numColor = i === 0 || PUBLIC_HOLIDAYS.has(dateStr)
+              ? 'text-red-600'
+              : i === 6 ? 'text-blue-600' : 'text-slate-900';
+            headCell.innerHTML = `<span class="text-sm sm:text-base font-extrabold ${numColor}">${day}</span>`;
+          } else {
+            headCell.classList.add('bg-slate-50/70');
           }
-
-          const dateStr = formatDateKey(currentYear, currentMonth, day);
-          cell.addEventListener('click', () => openDayModal(dateStr));
-
-          const numColor = i === 0 || PUBLIC_HOLIDAYS.has(dateStr)
-            ? 'text-red-600'
-            : i === 6 ? 'text-blue-600' : 'text-slate-900';
-
-          const top = document.createElement('div');
-          top.className = 'flex items-center justify-between px-0.5 mb-1';
-          top.innerHTML = `<span class="text-sm sm:text-base font-extrabold ${numColor}">${day}</span>`;
-          cell.appendChild(top);
-
-          const dayEvs = [...monthEvents.filter((e) => e.date === dateStr)];
-          if (!PUBLIC_HOLIDAYS.has(dateStr) && RECURRING_CHILD_SCHEDULES[i]) {
-            const rec = RECURRING_CHILD_SCHEDULES[i];
-            dayEvs.unshift({ id: `rec_${dateStr}`, date: dateStr, category: '아이', title: rec.title, color: rec.color, recurring: true });
-          }
-
-          const slotConfig = [
-            { cat: '아이', cls: 'cal-slot-child' },
-            { cat: '엄마', cls: 'cal-slot-mom' },
-            { cat: '아빠', cls: 'cal-slot-dad' }
-          ];
-
-          slotConfig.forEach(({ cat, cls }) => {
-            const slot = document.createElement('div');
-            slot.className = `cal-slot ${cls}`;
-            const list = dayEvs
-              .filter((e) => {
-                if (activeFilter === '여행') return e.category === '여행' && cat === '아이';
-                if (activeFilter === 'all') {
-                  if (cat === '아이') return e.category === '아이' || e.category === '가족' || e.category === '여행';
-                  return e.category === cat;
-                }
-                return e.category === activeFilter && e.category === cat;
-              })
-              .sort((a, b) => (CATEGORY_ORDER[a.category] ?? 9) - (CATEGORY_ORDER[b.category] ?? 9));
-
-            list.forEach((ev) => {
-              const p = COLOR_PRESETS[ev.color] || COLOR_PRESETS.family_beige;
-              const badge = document.createElement('div');
-              badge.className = 'cal-badge';
-              badge.style.backgroundColor = p.bg;
-              badge.style.color = p.text;
-              badge.style.borderLeft = `3px solid ${p.border}`;
-              badge.textContent = ev.category === '여행' ? `✈ ${ev.title}` : ev.title;
-              badge.title = ev.title;
-              badge.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openEventDetail(ev);
-              });
-              slot.appendChild(badge);
-            });
-            cell.appendChild(slot);
-          });
-
-          calendarGrid.appendChild(cell);
+          datesRow.appendChild(headCell);
         }
+        weekBlock.appendChild(datesRow);
+
+        // 주간 이벤트 수집(반복 아이 일정 포함)
+        const weekEvents = [...monthEvents.filter((e) => weekDateKeys.includes(e.date))];
+        weekDateKeys.forEach((dateStr, i) => {
+          if (!dateStr || PUBLIC_HOLIDAYS.has(dateStr)) return;
+          if (RECURRING_CHILD_SCHEDULES[i]) {
+            const rec = RECURRING_CHILD_SCHEDULES[i];
+            weekEvents.unshift({ id: `rec_${dateStr}`, date: dateStr, category: '아이', title: rec.title, color: rec.color, recurring: true });
+          }
+        });
+
+        const tracks = [
+          { label: '아이', cat: '아이', bg: 'cal-slot-child' },
+          { label: '엄마', cat: '엄마', bg: 'cal-slot-mom' },
+          { label: '아빠', cat: '아빠', bg: 'cal-slot-dad' },
+          { label: '여행', cat: '여행', bg: 'cal-slot-trip' }
+        ];
+
+        tracks.forEach(({ label, cat, bg }) => {
+          const filtered = weekEvents.filter((e) => {
+            if (activeFilter === '여행') return e.category === '여행' && cat === '여행';
+            if (activeFilter === 'all') {
+              if (cat === '아이') return e.category === '아이' || e.category === '가족';
+              return e.category === cat;
+            }
+            return e.category === activeFilter && e.category === cat;
+          });
+          weekBlock.appendChild(renderTrackRow(label, cat, weekDateKeys, filtered, bg));
+        });
+
+        calendarGrid.appendChild(weekBlock);
       }
     }
 
@@ -923,7 +1025,7 @@
         }`;
       });
 
-      const defaultColor = cat === '엄마' ? 'mom_remote' : cat === '아빠' ? 'dad_commute' : cat === '여행' ? 'trip_cyan' : 'child_green';
+      const defaultColor = cat === '엄마' ? 'mom_commute' : cat === '아빠' ? 'dad_commute' : cat === '여행' ? 'trip_cyan' : 'child_green';
       document.getElementById('inputColor').value = defaultColor;
       if (cat === '여행' && selectedDateStr) {
         document.getElementById('inputStartDate').value = selectedDateStr;
@@ -935,7 +1037,7 @@
 
     function openDayModal(dateStr) {
       selectedDateStr = dateStr;
-      const dt = new Date(`${dateStr}T00:00:00`);
+      const dt = parseDateKey(dateStr) || new Date();
       document.getElementById('modalDateTitle').textContent =
         `${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일 (${DAY_NAMES_KO[dt.getDay()]})`;
 
@@ -951,7 +1053,11 @@
 
       const listEl = document.getElementById('modalScheduleList');
       listEl.innerHTML = '';
-      const dayEvs = allEvents.filter((e) => e.date === dateStr);
+      const dayEvs = allEvents.filter((e) => {
+        if (e.date === dateStr) return true;
+        if (e.endDate && e.date <= dateStr && dateStr <= e.endDate) return true;
+        return false;
+      });
 
       if (!dayEvs.length) {
         listEl.innerHTML = '<div class="text-xs text-slate-400 py-2">등록된 일정이 없습니다.</div>';
@@ -964,9 +1070,10 @@
           row.style.color = p.text;
           row.style.borderColor = p.border;
 
+          const rangeLabel = ev.endDate && ev.endDate !== ev.date ? ` (${ev.date}~${ev.endDate})` : '';
           const label = document.createElement('div');
           label.className = 'text-sm font-bold truncate';
-          label.textContent = `[${ev.category}] ${ev.title}${ev.hoursDelta ? ` (${ev.hoursDelta > 0 ? '+' : ''}${ev.hoursDelta}h)` : ''}`;
+          label.textContent = `[${ev.category}] ${ev.title}${rangeLabel}${ev.hoursDelta ? ` (${ev.hoursDelta > 0 ? '+' : ''}${ev.hoursDelta}h)` : ''}`;
 
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
@@ -1011,7 +1118,7 @@
       const startStr = detailEvent.date;
       const endStr = detailEvent.endDate || startStr;
       const ymd = startStr.replace(/-/g, '');
-      const next = new Date(`${endStr}T00:00:00`);
+      const next = parseDateKey(endStr) || new Date();
       next.setDate(next.getDate() + 1);
       const nextYmd = formatDateKey(next.getFullYear(), next.getMonth(), next.getDate()).replace(/-/g, '');
       window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(detailEvent.title)}&dates=${ymd}/${nextYmd}`, '_blank', 'noopener,noreferrer');
@@ -1083,14 +1190,8 @@
       if (category === '여행') {
         const startStr = document.getElementById('inputStartDate').value || selectedDateStr;
         const endStr = document.getElementById('inputEndDate').value || startStr;
-        const dateList = enumerateDateRange(startStr, endStr);
-        const batch = writeBatch(db);
-        dateList.forEach((dStr) => {
-          const ref = doc(eventsCol);
-          batch.set(ref, { ...basePayload, date: dStr, endDate: endStr });
-        });
-        await batch.commit();
-        showToast(`${dateList.length}일 여행 일정이 저장되었습니다.`);
+        await addDoc(eventsCol, { ...basePayload, date: startStr, endDate: endStr });
+        showToast('여행 일정이 병합 저장되었습니다.');
       } else {
         await addDoc(eventsCol, { ...basePayload, date: selectedDateStr });
         showToast('일정이 저장되었습니다.');
@@ -1106,7 +1207,7 @@
       const startStr = category === '여행' ? (document.getElementById('inputStartDate').value || selectedDateStr) : selectedDateStr;
       const endStr = category === '여행' ? (document.getElementById('inputEndDate').value || startStr) : startStr;
       const ymd = startStr.replace(/-/g, '');
-      const next = new Date(`${endStr}T00:00:00`);
+      const next = parseDateKey(endStr) || new Date();
       next.setDate(next.getDate() + 1);
       const nextYmd = formatDateKey(next.getFullYear(), next.getMonth(), next.getDate()).replace(/-/g, '');
       window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${ymd}/${nextYmd}`, '_blank', 'noopener,noreferrer');
@@ -1115,7 +1216,6 @@
     document.getElementById('prevMonthBtn').addEventListener('click', () => shiftMonth(-1));
     document.getElementById('nextMonthBtn').addEventListener('click', () => shiftMonth(1));
 
-    // 달력 좌우 스와이프로 월 전환 (일/토 가로 스크롤 끝단에서만 작동)
     let touchStartX = 0;
     let touchStartY = 0;
     calendarHScroll.addEventListener('touchstart', (e) => {
@@ -1199,7 +1299,6 @@
       }
 
       onSnapshot(eventsCol, async (snap) => {
-        // 기존 문서가 있더라도 v2 시드 ID가 없으면 누락된 1~2월 일정을 자동으로 1회 동기화
         if (!seedSynced) {
           seedSynced = true;
           const existingIds = new Set(snap.docs.map((d) => d.id));
