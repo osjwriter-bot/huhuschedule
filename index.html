@@ -20,7 +20,7 @@
     .dow > div { padding: 8px 4px; }
     .sun { color: #dc2626; }
     .sat { color: #2563eb; }
-    .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; border-radius: 0 0 10px 10px; overflow: hidden; }
+    .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; border-radius: 0 0 10px 10px; overflow: hidden; background: #fff; }
     .cell { min-height: 92px; padding: 5px; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
     .cell.empty { background: #f8fafc; cursor: default; }
     .dnum { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
@@ -29,6 +29,7 @@
     .c-엄마 { background: #fce7f3; color: #831843; border-color: #ec4899; }
     .c-아빠 { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
     .c-여행 { background: #ede9fe; color: #5b21b6; border-color: #7c3aed; }
+    .errbox { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12px; font-weight: 700; }
     .stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
     .stat-mom { padding: 10px 12px; border-radius: 10px; background: #fdf2f8; border: 1px solid #ec4899; color: #831843; }
     .stat-dad { padding: 10px 12px; border-radius: 10px; background: #f0f9ff; border: 1px solid #0284c7; color: #0c4a6e; }
@@ -73,9 +74,10 @@
       <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
     </div>
     <div class="grid" id="calGrid"></div>
+    <div class="errbox" id="errBox"></div>
 
     <div class="stats">
-      <div class="stat-mom" id="momStat">엄마 : 재택 0/0일</div>
+      <div class="stat-mom" id="momStat">엄마 : 재택 0/31일</div>
       <div class="stat-dad" id="dadStat">아빠 : 휴가 0 | 공유 0</div>
     </div>
   </div>
@@ -108,4 +110,54 @@
             <label for="childTime">시간 자유 입력</label>
             <input id="childTime" type="text" list="timeList" placeholder="예: 9시, 11시20분, 16:30" />
             <datalist id="timeList">
-              <option value="9시"></option><option value="10시"></option
+              <option value="9시"></option><option value="10시"></option>
+              <option value="3시30분"></option><option value="4시"></option><option value="4시40분"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label for="evTitle">일정 제목</label>
+          <input id="evTitle" type="text" required placeholder="예: 정상 9시, 언어 11시20분, 재택1" />
+        </div>
+        <button class="save" type="submit">저장</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const errBox = document.getElementById('errBox');
+      function showErr(msg) {
+        if (!errBox) return;
+        errBox.textContent = '렌더 오류: ' + msg;
+        errBox.style.display = 'block';
+      }
+      window.addEventListener('error', (e) => showErr(e.message || '알 수 없는 오류'));
+
+      const KEY = 'huya_events_v3';
+      const SEED = [
+        { id: 1, date: '2026-12-01', category: '여행', title: '웨스틴' },
+        { id: 2, date: '2026-12-02', category: '엄마', title: '민출근' },
+        { id: 3, date: '2026-12-02', category: '아빠', title: '수출야근(+2.5)' },
+        { id: 4, date: '2026-12-03', category: '엄마', title: '재택1' },
+        { id: 5, date: '2026-12-03', category: '아빠', title: '공유' },
+        { id: 6, date: '2026-12-27', category: '여행', title: '속초' },
+        { id: 7, date: '2026-12-28', category: '여행', title: '속초' }
+      ];
+      const REC = {
+        1: ['정상4시40분'],
+        3: ['아산 3시30분 작업', '아산 4시 물리', '아산 4시40분 언어'],
+        4: ['언어 10시'],
+        5: ['아산 4시30분']
+      };
+
+      let y = 2026, m = 11, filter = 'all', selDate = null, selCat = '아이';
+      let events = SEED.slice();
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (Array.isArray(raw) && raw.length) events = raw;
+      } catch {}
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const dKey = (yy, mm,
