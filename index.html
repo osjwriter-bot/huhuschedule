@@ -2,203 +2,303 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="후야네일정" />
+  <meta name="theme-color" content="#ffffff" />
   <title>후야네일정</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 12px; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; background: #fff; color: #0f172a; }
-    .wrap { max-width: 1024px; margin: 0 auto; }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .title { font-size: 20px; font-weight: 800; margin: 0; }
-    .status { font-size: 12px; font-weight: 700; color: #047857; }
-    .nav { display: flex; align-items: center; gap: 6px; }
-    .btn { padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
-    .filters { display: flex; gap: 6px; padding: 10px 0; overflow-x: auto; }
-    .fbtn { padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 999px; background: #f8fafc; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .fbtn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #e2e8f0; border: 1px solid #cbd5e1; border-radius: 10px 10px 0 0; text-align: center; font-weight: 800; font-size: 14px; }
-    .dow > div { padding: 8px 4px; }
-    .sun { color: #dc2626; }
-    .sat { color: #2563eb; }
-    .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; border-radius: 0 0 10px 10px; overflow: hidden; background: #fff; }
-    .cell { min-height: 92px; padding: 5px; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
-    .cell.empty { background: #f8fafc; cursor: default; }
-    .dnum { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .c-아이 { background: #dcfce7; color: #14532d; border-color: #22c55e; }
-    .c-엄마 { background: #fce7f3; color: #831843; border-color: #ec4899; }
-    .c-아빠 { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
-    .c-여행 { background: #ede9fe; color: #5b21b6; border-color: #7c3aed; }
-    .stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
-    .stat-mom { padding: 10px 12px; border-radius: 10px; background: #fdf2f8; border: 1px solid #ec4899; color: #831843; }
-    .stat-dad { padding: 10px 12px; border-radius: 10px; background: #f0f9ff; border: 1px solid #0284c7; color: #0c4a6e; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
-    .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 10px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 700; }
-    .del { padding: 4px 8px; border: 0; border-radius: 6px; background: #dc2626; color: #fff; font-weight: 700; cursor: pointer; }
-    .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .cbtn { padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: 700; cursor: pointer; }
-    .cbtn.on { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .child-box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; }
-    .child-box.hide { display: none; }
-    .child-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .qbtn { padding: 4px 9px; border-radius: 6px; border: 1px solid #22c55e; background: #dcfce7; color: #14532d; font-size: 12px; font-weight: 800; cursor: pointer; }
-    label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #14532d; }
-    input, select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; }
-    .save { width: 100%; padding: 11px; border: 0; border-radius: 10px; background: #059669; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    html, body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #ffffff;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .cal-badge {
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding: 2.5px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.06);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .cal-badge:active { transform: scale(0.98); }
+    @media (min-width: 640px) {
+      .cal-badge { font-size: 13px; padding: 3.5px 8px; }
+    }
+
+    .cal-day-head, .cal-label-head {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      flex-shrink: 0;
+      background-color: #e2e8f0;
+    }
+
+    .cal-slot-child { background-color: #f0fdf4; }
+    .cal-slot-mom   { background-color: #fdf2f8; }
+    .cal-slot-dad   { background-color: #f0f9ff; }
+    .cal-slot-trip  { background-color: #f5f3ff; }
+
+    .cal-header-grid {
+      display: grid;
+      grid-template-columns: 38px repeat(7, calc((100vw - 48px) / 5));
+      gap: 1px;
+      background-color: #cbd5e1;
+      width: max-content;
+      min-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .cal-header-grid {
+        grid-template-columns: 46px repeat(7, minmax(0, 1fr));
+        width: 100%;
+      }
+    }
+
+    .cal-week-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background-color: #cbd5e1;
+      width: max-content;
+      min-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .cal-week-grid { width: 100%; }
+    }
+
+    .cal-week-block {
+      display: flex;
+      flex-direction: column;
+      background-color: #cbd5e1;
+      gap: 1px;
+    }
+
+    .cal-week-dates-row, .cal-week-track-row {
+      display: grid;
+      grid-template-columns: 38px repeat(7, calc((100vw - 48px) / 5));
+      gap: 1px;
+      background-color: #cbd5e1;
+    }
+    @media (min-width: 640px) {
+      .cal-week-dates-row, .cal-week-track-row {
+        grid-template-columns: 46px repeat(7, minmax(0, 1fr));
+      }
+    }
+
+    .cal-week-track-row { min-height: 40px; }
+    @media (min-width: 640px) { .cal-week-track-row { min-height: 44px; } }
+
+    .cal-track-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.5px;
+      padding: 3px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .cal-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .cal-expand-btn {
+      flex-shrink: 0;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .cal-label-col {
+      background-color: #ffffff;
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      border-right: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+    }
+    .cal-week-dates-row .cal-label-col { background-color: #e2e8f0; }
+    @media (min-width: 640px) { .cal-label-col { font-size: 12px; } }
+
+    .calendar-scroll-viewport {
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      background-color: #ffffff;
+    }
+    .sticky-dow-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background-color: #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .sticky-corner {
+      position: sticky;
+      left: 0;
+      z-index: 30;
+      background-color: #e2e8f0;
+      border-right: 1px solid #cbd5e1;
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1 class="title">후야네일정</h1>
-        <div class="status" id="statusText">로컬 모드 (정상 작동)</div>
-      </div>
-      <div class="nav">
-        <button class="btn" id="prevBtn" type="button">&lt;</button>
-        <span id="monthLabel" style="font-weight:800; min-width:105px; text-align:center;">2026년 12월</span>
-        <button class="btn" id="nextBtn" type="button">&gt;</button>
-      </div>
-    </div>
-
-    <div class="filters" id="filters">
-      <button class="fbtn on" data-f="all" type="button">전체</button>
-      <button class="fbtn" data-f="아이" type="button">아이</button>
-      <button class="fbtn" data-f="엄마" type="button">엄마</button>
-      <button class="fbtn" data-f="아빠" type="button">아빠</button>
-      <button class="fbtn" data-f="여행" type="button">여행</button>
-    </div>
-
-    <div class="dow">
-      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
-    </div>
-    <div class="grid" id="calGrid"></div>
-
-    <div class="stats">
-      <div class="stat-mom" id="momStat">엄마 : 재택 0/31일</div>
-      <div class="stat-dad" id="dadStat">아빠 : 휴가 0 | 공유 0</div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="modal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
-        <strong id="modalTitle" style="font-size:17px;"></strong>
-        <button class="btn" id="closeModal" type="button">✕</button>
-      </div>
-      <div id="modalList" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;"></div>
-      <form id="evForm" style="display:flex; flex-direction:column; gap:10px; border-top:1px solid #e2e8f0; padding-top:10px;">
-        <div class="cats">
-          <button type="button" class="cbtn on" data-c="아이">아이</button>
-          <button type="button" class="cbtn" data-c="엄마">엄마</button>
-          <button type="button" class="cbtn" data-c="아빠">아빠</button>
-          <button type="button" class="cbtn" data-c="여행">여행</button>
-        </div>
-
-        <div class="child-box" id="childBox">
-          <div class="child-grid">
-            <div>
-              <label for="childType">정상 / 언어</label>
-              <select id="childType">
-                <option value="">선택 안 함</option>
-                <option value="정상">정상</option>
-                <option value="언어">언어</option>
-              </select>
-            </div>
-            <div>
-              <label for="childTime">시간 자유 입력</label>
-              <input id="childTime" type="text" list="timeList" placeholder="예: ek시, 9시, 11시20분" />
-              <datalist id="timeList">
-                <option value="ek시"></option>
-                <option value="9시"></option>
-                <option value="10시"></option>
-                <option value="3시30분"></option>
-                <option value="4시"></option>
-                <option value="4시40분"></option>
-              </datalist>
+<body class="text-slate-800 min-h-screen flex flex-col">
+  <header id="appHeader" class="sticky top-0 shrink-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 sm:px-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 truncate leading-tight">후야네일정</h1>
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+              <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+              <span id="syncStatusText">연결 중...</span>
             </div>
           </div>
-          <div class="quick-row">
-            <button type="button" class="qbtn" id="btnEkTime">ek시</button>
-            <button type="button" class="qbtn" data-preset="정상 ek시">정상 ek시</button>
-            <button type="button" class="qbtn" data-preset="언어 ek시">언어 ek시</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1">
+            <button id="prevMonthBtn" type="button" aria-label="이전 달" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span id="currentMonthLabel" class="text-base sm:text-lg font-bold text-slate-900 px-1.5 min-w-[104px] text-center">2026년 12월</span>
+            <button id="nextMonthBtn" type="button" aria-label="다음 달" class="p-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
-        </div>
 
-        <div>
-          <label for="evTitle">일정 제목</label>
-          <input id="evTitle" type="text" required placeholder="예: 정상 ek시, 언어 11시20분, 재택1" />
+          <button id="openInstallGuideBtn" type="button" class="flex items-center gap-1 text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 rounded-lg px-2.5 py-1.5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden sm:inline">앱 설치</span>
+          </button>
         </div>
-        <button class="save" type="submit">저장</button>
-      </form>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="filterChipsContainer">
+          <button type="button" data-filter="all" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap shadow-sm">전체</button>
+          <button type="button" data-filter="아이" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">아이</button>
+          <button type="button" data-filter="엄마" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">엄마</button>
+          <button type="button" data-filter="아빠" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">아빠</button>
+          <button type="button" data-filter="여행" class="filter-chip px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition whitespace-nowrap">여행</button>
+        </div>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <script>
-    (function () {
-      const KEY = 'huya_events_ek_v1';
-      const SEED = [
-        { id: 1, date: '2026-12-01', category: '여행', title: '웨스틴' },
-        { id: 2, date: '2026-12-02', category: '엄마', title: '민출근' },
-        { id: 3, date: '2026-12-02', category: '아빠', title: '수출야근(+2.5)' },
-        { id: 4, date: '2026-12-03', category: '엄마', title: '재택1' },
-        { id: 5, date: '2026-12-03', category: '아빠', title: '공유' },
-        { id: 6, date: '2026-12-27', category: '여행', title: '속초' },
-        { id: 7, date: '2026-12-28', category: '여행', title: '속초' }
-      ];
-      const REC = {
-        1: ['정상4시40분'],
-        3: ['아산 3시30분 작업', '아산 4시 물리', '아산 4시40분 언어'],
-        4: ['언어 10시'],
-        5: ['아산 4시30분']
-      };
+  <main class="max-w-5xl w-full mx-auto px-1 sm:px-4 py-2 flex flex-col gap-2 bg-white">
+    <div id="runtimeErrorBanner" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-300 text-red-800 text-xs font-bold break-all"></div>
 
-      let y = 2026, m = 11, filter = 'all', selDate = null, selCat = '아이';
-      let events = SEED.slice();
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (Array.isArray(raw) && raw.length) events = raw;
-      } catch {}
+    <div class="shrink-0 flex items-center justify-between text-[11px] text-slate-500 px-1 sm:hidden">
+      <span>← 좌우로 밀어서 <b>일 · 토요일</b> 확인 →</span>
+      <div class="flex items-center gap-1">
+        <button id="scrollSunBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-bold text-red-600">일</button>
+        <button id="scrollMonFriBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-bold text-slate-700">월~금</button>
+        <button id="scrollSatBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-bold text-blue-600">토</button>
+      </div>
+    </div>
 
-      const pad = (n) => String(n).padStart(2, '0');
-      const dKey = (yy, mm, dd) => `${yy}-${pad(mm + 1)}-${pad(dd)}`;
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(events)); } catch {} };
+    <div id="calendarHScroll" class="calendar-scroll-viewport border border-slate-300 rounded-xl shadow-sm">
+      <div id="calendarInnerWrap" class="min-w-full w-max sm:w-full">
+        <div id="dowHeaderWrap" class="sticky-dow-header cal-header-grid text-center text-base sm:text-lg font-bold">
+          <div class="py-2 sticky-corner"></div>
+          <div class="py-2 text-red-600 bg-[#e2e8f0]" id="dowSunHeader">일</div>
+          <div class="py-2 text-slate-800 bg-[#e2e8f0]">월</div>
+          <div class="py-2 text-slate-800 bg-[#e2e8f0]">화</div>
+          <div class="py-2 text-slate-800 bg-[#e2e8f0]">수</div>
+          <div class="py-2 text-slate-800 bg-[#e2e8f0]">목</div>
+          <div class="py-2 text-slate-800 bg-[#e2e8f0]">금</div>
+          <div class="py-2 text-blue-600 bg-[#e2e8f0]">토</div>
+        </div>
+        <div id="calendarGrid" class="cal-week-grid"></div>
+      </div>
+    </div>
 
-      function paintCat() {
-        document.getElementById('childBox').classList.toggle('hide', selCat !== '아이');
-        document.querySelectorAll('.cbtn').forEach((b) => b.classList.toggle('on', b.dataset.c === selCat));
-      }
+    <section class="shrink-0 grid grid-cols-1 gap-1.5 text-sm sm:text-base font-semibold px-0.5 pb-6">
+      <div id="statMomRemoteBox" class="w-full px-3 py-1.5 rounded-lg bg-pink-50 text-pink-950 border border-[#ec4899] flex flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
+        <span>엄마 : 재택</span>
+        <span id="statRemote" class="font-bold">0/0~</span>
+        <span id="statRemoteStatus" class="text-xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">50% 미만</span>
+        <span id="statRemoteWarning" class="hidden px-1.5 py-0.5 rounded bg-red-600 text-white text-xs font-bold">50% 이상!</span>
+        <span class="text-pink-300">|</span>
+        <span>휴가잔여 <b id="statMomVacationRemaining" class="text-emerald-700">00</b>일</span>
+        <button id="openVacationSettingsBtn" type="button" aria-label="엄마 휴가 설정" class="ml-1 w-6 h-6 rounded bg-pink-100 hover:bg-pink-200 text-pink-900 border border-[#ec4899] inline-flex items-center justify-center text-base leading-none font-bold cursor-pointer shrink-0">+</button>
+      </div>
 
-      function syncChild() {
-        const t = document.getElementById('childType').value;
-        const tm = document.getElementById('childTime').value.trim();
-        if (!t && !tm) return;
-        selCat = '아이';
-        paintCat();
-        document.getElementById('evTitle').value = t ? (tm ? `${t} ${tm}` : t) : tm;
-      }
+      <div class="w-full px-3 py-1.5 rounded-lg bg-sky-50 text-sky-950 border border-[#0284c7] flex flex-wrap items-center gap-x-2.5 gap-y-0.5 leading-snug">
+        <span class="text-sky-800">아빠 : 휴가</span>
+        <b id="statDadVacation">0</b>
+        <span>~~~</span>
+        <span class="text-sky-300">|</span>
+        <span>공유 <b id="statDadShare">0</b></span>
+        <span>휴가잔여 <b id="statDadVacationRemaining" class="text-emerald-700">00</b>일</span>
+        <button id="openDadVacationSettingsBtn" type="button" aria-label="아빠 휴가 설정" class="ml-1 w-6 h-6 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 border border-[#0284c7] inline-flex items-center justify-center text-base leading-none font-bold cursor-pointer shrink-0">+</button>
+      </div>
+    </section>
+  </main>
 
-      function openModal(dateStr) {
-        selDate = dateStr;
-        document.getElementById('modalTitle').textContent = dateStr;
-        document.getElementById('childType').value = '';
-        document.getElementById('childTime').value = '';
-        document.getElementById('evTitle').value = '';
-        selCat = '아이';
-        paintCat();
-
-        const list = document.getElementById('modalList');
-        list.innerHTML = '';
-        events.filter((e) => e.date === dateStr).forEach((e) => {
-          const row = document.createElement('div');
-          row.className = 'row';
-          const span = document.createElement('span');
-          span.textContent = `[${e.category}] ${e.title}`;
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'del';
-          del.textContent = '삭제';
-          del.addEventListener('click',
+  <!-- 일정 크게 보기 팝업 -->
+  <div id="eventDetailBackdrop" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden animate-slide-up border border-slate-200">
+      <div id="eventDetailHeader" class="px-5 py-4 flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div id="eventDetailDate" class="text-sm font-bold opacity-80"></div>
+          <div id="eventDetailCategory" class="text-xs font-extrabold mt-0.5 inline-block px-2 py-0.5 rounded-full bg-white/80"></div>
+        </div>
+        <button id="closeEventDetailBtn" type="button" aria-label="닫기" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-slate-800 font-extrabold
