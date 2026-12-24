@@ -53,7 +53,7 @@
     <div class="top">
       <div>
         <h1 class="title">후야네일정</h1>
-        <div class="status" id="statusText">로컬 모드 (정상 작동)</div>
+        <div class="status" id="statusText">로컬 모드 · fix5</div>
       </div>
       <div class="nav">
         <button class="btn" id="prevBtn" type="button">&lt;</button>
@@ -97,67 +97,4 @@
           <button type="button" class="cbtn" data-c="여행">여행</button>
         </div>
 
-        <div class="child-box" id="childBox">
-          <div>
-            <label for="childType">정상 / 언어</label>
-            <select id="childType">
-              <option value="">선택 안 함</option>
-              <option value="정상">정상</option>
-              <option value="언어">언어</option>
-            </select>
-          </div>
-          <div>
-            <label for="childTime">시간 자유 입력</label>
-            <input id="childTime" type="text" list="timeList" placeholder="예: 9시, 11시20분, 16:30" />
-            <datalist id="timeList">
-              <option value="9시"></option><option value="10시"></option>
-              <option value="3시30분"></option><option value="4시"></option><option value="4시40분"></option>
-            </datalist>
-          </div>
-        </div>
-
-        <div>
-          <label for="evTitle">일정 제목</label>
-          <input id="evTitle" type="text" required placeholder="예: 정상 9시, 언어 11시20분, 재택1" />
-        </div>
-        <button class="save" type="submit">저장</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const errBox = document.getElementById('errBox');
-      function showErr(msg) {
-        if (!errBox) return;
-        errBox.textContent = '렌더 오류: ' + msg;
-        errBox.style.display = 'block';
-      }
-      window.addEventListener('error', (e) => showErr(e.message || '알 수 없는 오류'));
-
-      const KEY = 'huya_events_v3';
-      const SEED = [
-        { id: 1, date: '2026-12-01', category: '여행', title: '웨스틴' },
-        { id: 2, date: '2026-12-02', category: '엄마', title: '민출근' },
-        { id: 3, date: '2026-12-02', category: '아빠', title: '수출야근(+2.5)' },
-        { id: 4, date: '2026-12-03', category: '엄마', title: '재택1' },
-        { id: 5, date: '2026-12-03', category: '아빠', title: '공유' },
-        { id: 6, date: '2026-12-27', category: '여행', title: '속초' },
-        { id: 7, date: '2026-12-28', category: '여행', title: '속초' }
-      ];
-      const REC = {
-        1: ['정상4시40분'],
-        3: ['아산 3시30분 작업', '아산 4시 물리', '아산 4시40분 언어'],
-        4: ['언어 10시'],
-        5: ['아산 4시30분']
-      };
-
-      let y = 2026, m = 11, filter = 'all', selDate = null, selCat = '아이';
-      let events = SEED.slice();
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (Array.isArray(raw) && raw.length) events = raw;
-      } catch {}
-
-      const pad = (n) => String(n).padStart(2, '0');
-      const dKey = (yy, mm,
+        <div class
