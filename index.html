@@ -29,7 +29,6 @@
     .c-엄마 { background: #fce7f3; color: #831843; border-color: #ec4899; }
     .c-아빠 { background: #e0f2fe; color: #0c4a6e; border-color: #0284c7; }
     .c-여행 { background: #ede9fe; color: #5b21b6; border-color: #7c3aed; }
-    .errbox { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12px; font-weight: 700; }
     .stats { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
     .stat-mom { padding: 10px 12px; border-radius: 10px; background: #fdf2f8; border: 1px solid #ec4899; color: #831843; }
     .stat-dad { padding: 10px 12px; border-radius: 10px; background: #f0f9ff; border: 1px solid #0284c7; color: #0c4a6e; }
@@ -41,8 +40,11 @@
     .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .cbtn { padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: 700; cursor: pointer; }
     .cbtn.on { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-    .child-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; }
+    .child-box { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: #f0fdf4; border: 1px solid #86efac; }
     .child-box.hide { display: none; }
+    .child-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .qbtn { padding: 4px 9px; border-radius: 6px; border: 1px solid #22c55e; background: #dcfce7; color: #14532d; font-size: 12px; font-weight: 800; cursor: pointer; }
     label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: #14532d; }
     input, select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; }
     .save { width: 100%; padding: 11px; border: 0; border-radius: 10px; background: #059669; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
@@ -53,7 +55,7 @@
     <div class="top">
       <div>
         <h1 class="title">후야네일정</h1>
-        <div class="status" id="statusText">로컬 모드 · fix5</div>
+        <div class="status" id="statusText">로컬 모드 (정상 작동)</div>
       </div>
       <div class="nav">
         <button class="btn" id="prevBtn" type="button">&lt;</button>
@@ -74,7 +76,6 @@
       <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
     </div>
     <div class="grid" id="calGrid"></div>
-    <div class="errbox" id="errBox"></div>
 
     <div class="stats">
       <div class="stat-mom" id="momStat">엄마 : 재택 0/31일</div>
@@ -97,4 +98,107 @@
           <button type="button" class="cbtn" data-c="여행">여행</button>
         </div>
 
-        <div class
+        <div class="child-box" id="childBox">
+          <div class="child-grid">
+            <div>
+              <label for="childType">정상 / 언어</label>
+              <select id="childType">
+                <option value="">선택 안 함</option>
+                <option value="정상">정상</option>
+                <option value="언어">언어</option>
+              </select>
+            </div>
+            <div>
+              <label for="childTime">시간 자유 입력</label>
+              <input id="childTime" type="text" list="timeList" placeholder="예: ek시, 9시, 11시20분" />
+              <datalist id="timeList">
+                <option value="ek시"></option>
+                <option value="9시"></option>
+                <option value="10시"></option>
+                <option value="3시30분"></option>
+                <option value="4시"></option>
+                <option value="4시40분"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="qbtn" id="btnEkTime">ek시</button>
+            <button type="button" class="qbtn" data-preset="정상 ek시">정상 ek시</button>
+            <button type="button" class="qbtn" data-preset="언어 ek시">언어 ek시</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="evTitle">일정 제목</label>
+          <input id="evTitle" type="text" required placeholder="예: 정상 ek시, 언어 11시20분, 재택1" />
+        </div>
+        <button class="save" type="submit">저장</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY = 'huya_events_ek_v1';
+      const SEED = [
+        { id: 1, date: '2026-12-01', category: '여행', title: '웨스틴' },
+        { id: 2, date: '2026-12-02', category: '엄마', title: '민출근' },
+        { id: 3, date: '2026-12-02', category: '아빠', title: '수출야근(+2.5)' },
+        { id: 4, date: '2026-12-03', category: '엄마', title: '재택1' },
+        { id: 5, date: '2026-12-03', category: '아빠', title: '공유' },
+        { id: 6, date: '2026-12-27', category: '여행', title: '속초' },
+        { id: 7, date: '2026-12-28', category: '여행', title: '속초' }
+      ];
+      const REC = {
+        1: ['정상4시40분'],
+        3: ['아산 3시30분 작업', '아산 4시 물리', '아산 4시40분 언어'],
+        4: ['언어 10시'],
+        5: ['아산 4시30분']
+      };
+
+      let y = 2026, m = 11, filter = 'all', selDate = null, selCat = '아이';
+      let events = SEED.slice();
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (Array.isArray(raw) && raw.length) events = raw;
+      } catch {}
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const dKey = (yy, mm, dd) => `${yy}-${pad(mm + 1)}-${pad(dd)}`;
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(events)); } catch {} };
+
+      function paintCat() {
+        document.getElementById('childBox').classList.toggle('hide', selCat !== '아이');
+        document.querySelectorAll('.cbtn').forEach((b) => b.classList.toggle('on', b.dataset.c === selCat));
+      }
+
+      function syncChild() {
+        const t = document.getElementById('childType').value;
+        const tm = document.getElementById('childTime').value.trim();
+        if (!t && !tm) return;
+        selCat = '아이';
+        paintCat();
+        document.getElementById('evTitle').value = t ? (tm ? `${t} ${tm}` : t) : tm;
+      }
+
+      function openModal(dateStr) {
+        selDate = dateStr;
+        document.getElementById('modalTitle').textContent = dateStr;
+        document.getElementById('childType').value = '';
+        document.getElementById('childTime').value = '';
+        document.getElementById('evTitle').value = '';
+        selCat = '아이';
+        paintCat();
+
+        const list = document.getElementById('modalList');
+        list.innerHTML = '';
+        events.filter((e) => e.date === dateStr).forEach((e) => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const span = document.createElement('span');
+          span.textContent = `[${e.category}] ${e.title}`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'del';
+          del.textContent = '삭제';
+          del.addEventListener('click',
